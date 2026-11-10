@@ -2996,7 +2996,7 @@
     <a class="site-nav__logo" href="#top" aria-label="Avni Joshi, back to home"><svg aria-hidden="true"><use href="#logo-mark" width="100%" height="100%"/></svg></a>
     <nav class="site-nav__tabs" aria-label="Main">
       <a class="site-nav__tab" href="#aboutme" id="nav-about">about me</a>
-      <a class="site-nav__tab" href="resume.pdf" download="Avni-Joshi-Resume.pdf" id="nav-resume">resume</a>
+      <a class="site-nav__tab" href="https://drive.google.com/file/d/1n_PayZvZVXchJg5YHnX3wmjXgFEhUu9v/view?usp=drive_link" target="_blank" rel="noopener" id="nav-resume">resume</a>
     </nav>
   </div>
 </header>
@@ -5936,22 +5936,12 @@ render();
 })();
 </script>
 <script>
-/* Top bar: fills in after a little scroll; "resume" downloads the PDF, or says it is coming if the file is not there yet */
+/* Top bar: fills in after a little scroll; "resume" opens the Google Drive copy in a new tab */
 (function () {
   var nav = document.getElementById("site-nav"), toast = document.getElementById("nav-toast"), tt;
   function upd() { nav.classList.toggle("is-scrolled", (window.pageYOffset || document.documentElement.scrollTop) > 8); }
   addEventListener("scroll", upd, { passive: true }); upd();
   function say(m) { toast.textContent = m; toast.classList.add("is-on"); clearTimeout(tt); tt = setTimeout(function () { toast.classList.remove("is-on"); }, 2600); }
-  var r = document.getElementById("nav-resume");
-  r.addEventListener("click", function (e) {
-    e.preventDefault();
-    var href = r.getAttribute("href");
-    fetch(href, { method: "HEAD" }).then(function (res) {
-      if (!res.ok) throw 0;
-      var a = document.createElement("a"); a.href = href; a.download = r.getAttribute("download") || "resume.pdf";
-      document.body.appendChild(a); a.click(); a.remove();
-    }).catch(function () { say("Resume coming soon"); });
-  });
 })();
 </script>
 <script id="nb-script">
