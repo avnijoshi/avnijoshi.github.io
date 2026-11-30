@@ -1,5 +1,148 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Avni's Portfolio</title>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}/* =====================================================================
+   Brick & Bolt: Explorations viewer (tabs) + audit hotspots
+   ===================================================================== */
+#view-bb .bb-xv { margin-top: 32px; }
+#view-bb .bb-xv__tabs { display: flex; flex-wrap: wrap; gap: 0 32px; border-bottom: 1px solid var(--b-line); }
+#view-bb .bb-xv__tab { appearance: none; border: 0; background: none; color: inherit; font: inherit; font-size: 18px; line-height: 28px; font-weight: 500; padding: 8px 0 12px; margin-bottom: -1px; border-bottom: 2px solid transparent; cursor: pointer; display: inline-flex; align-items: baseline; gap: 8px; min-height: 44px; opacity: 0.6; transition: opacity 0.2s ease, border-color 0.2s ease; }
+#view-bb .bb-xv__tab:hover { opacity: 1; }
+#view-bb .bb-xv__tab[aria-selected="true"] { opacity: 1; border-bottom-color: var(--b-orange); }
+#view-bb .bb-xv__n { font-family: var(--b-mono); font-size: 12px; line-height: 20px; letter-spacing: 0.08em; color: var(--b-orange-d); }
+#view-bb .bb-xv__tab:focus-visible, #view-bb .bb-xv__th:focus-visible, #view-bb .bb-xv__btn:focus-visible, #view-bb .bb-xv__zoom:focus-visible, #view-bb .bb-pin:focus-visible, #view-bb .bb-hs__view:focus-visible { outline: 2px solid var(--b-ink); outline-offset: 3px; }
+
+#view-bb .bb-xv__panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: 48px; margin-top: 32px; align-items: start; }
+#view-bb .bb-xv__panel[hidden] { display: none; }
+#view-bb .bb-xv__stage { position: relative; background: #fff; border: 1px solid var(--b-line); border-radius: 24px; height: clamp(260px, 34vw, 460px); padding: clamp(16px, 2.4vw, 32px); display: grid; place-items: center; }
+#view-bb .bb-xv__zoom { appearance: none; border: 0; padding: 0; background: none; cursor: zoom-in; position: absolute; inset: clamp(16px, 2.4vw, 32px) clamp(16px, 2.4vw, 32px) 76px; display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 0; }
+#view-bb .bb-xv__img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: 10px; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 28, 0.08), 0 16px 32px -20px rgba(0, 0, 28, 0.45); }
+#view-bb .bb-xv__nav { position: absolute; right: 16px; bottom: 16px; display: flex; gap: 8px; }
+#view-bb .bb-xv__btn { appearance: none; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--b-ink); background: var(--card); color: var(--b-ink); font-size: 18px; line-height: 1; cursor: pointer; display: inline-grid; place-items: center; transition: background-color 0.2s ease, color 0.2s ease; }
+#view-bb .bb-xv__btn:hover { background: var(--b-ink); color: var(--card); }
+#view-bb .bb-xv__cap { display: flex; justify-content: space-between; gap: 16px; margin-top: 12px; font-size: 14px; line-height: 22px; }
+#view-bb .bb-xv__count { font-family: var(--b-mono); font-size: 12px; letter-spacing: 0.08em; white-space: nowrap; opacity: 0.7; }
+#view-bb .bb-xv__film { list-style: none; margin: 16px 0 0; padding: 0 0 6px; display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x proximity; }
+#view-bb .bb-xv__film li { flex: none; scroll-snap-align: start; }
+#view-bb .bb-xv__th { appearance: none; position: relative; display: block; width: 120px; padding: 0; border: 2px solid transparent; border-radius: 10px; overflow: hidden; background: #fff; cursor: pointer; opacity: 0.7; transition: opacity 0.2s ease, border-color 0.2s ease; }
+#view-bb .bb-xv__th:hover { opacity: 1; }
+#view-bb .bb-xv__th[aria-current="true"] { border-color: var(--b-orange); opacity: 1; }
+#view-bb .bb-xv__th img { display: block; width: 100%; height: 68px; object-fit: cover; object-position: left top; }
+#view-bb .bb-xv__fin { position: absolute; left: 6px; top: 6px; font-family: var(--b-mono); font-size: 10px; line-height: 16px; letter-spacing: 0.1em; text-transform: uppercase; background: var(--b-orange); color: #fff; border-radius: 4px; padding: 0 6px; }
+#view-bb .bb-xv__q { font-size: 22px; line-height: 30px; font-weight: 500; }
+#view-bb .bb-xv__lbl { margin-top: 24px; font-family: var(--b-mono); font-size: 12px; line-height: 20px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--b-orange-d); }
+#view-bb .bb-xv__fb { margin: 8px 0 0; padding-left: 14px; border-left: 2px solid var(--b-orange); font-size: 16px; line-height: 26px; font-style: italic; }
+#view-bb .bb-xv__did { margin-top: 8px; font-size: 16px; line-height: 26px; }
+
+/* lightbox */
+#view-bb .bb-lb { border: 0; padding: 0; background: transparent; max-width: min(1200px, 94vw); max-height: 92vh; overflow: visible; }
+#view-bb .bb-lb::backdrop { background: rgba(0, 0, 28, 0.86); }
+#view-bb .bb-lb img { display: block; max-width: 100%; max-height: calc(92vh - 64px); width: auto; height: auto; border-radius: 10px; background: #fff; margin: 0 auto; }
+#view-bb .bb-lb__bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 0 0 12px; color: #fff; }
+#view-bb .bb-lb__cap { font-size: 15px; line-height: 22px; }
+#view-bb .bb-lb__x { appearance: none; border: 0; border-radius: 999px; background: #fff; color: var(--b-ink); font: inherit; font-size: 14px; font-weight: 500; min-height: 40px; padding: 0 18px; cursor: pointer; }
+
+/* audit hotspots */
+#view-bb .bb-hs__sum { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 20px; }
+#view-bb .bb-hs__sum .bb-pill { font-size: 13px; line-height: 20px; padding: 1px 8px; }
+#view-bb .bb-hs__hint { font-size: 14px; line-height: 22px; opacity: 0.75; margin-left: 6px; }
+#view-bb .bb-hs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: 48px; margin-top: 24px; align-items: start; }
+#view-bb .bb-hs__view { height: min(760px, calc(100vh - 160px)); overflow-y: auto; overscroll-behavior: contain; border: 1px solid var(--b-line); border-radius: 24px; background: #fff; }
+#view-bb .bb-hs__in { position: relative; }
+#view-bb .bb-hs__page { border: 0; border-radius: 0; }
+#view-bb .bb-pin { position: absolute; z-index: 2; width: 34px; height: 34px; margin: -17px 0 0 -17px; padding: 0; border-radius: 50%; border: 2px solid #fff; background: var(--b-orange); color: #fff; font: inherit; font-size: 14px; line-height: 1; font-weight: 600; display: grid; place-items: center; cursor: pointer; box-shadow: 0 2px 10px rgba(0, 0, 28, 0.35); transition: transform 0.2s ease; }
+#view-bb .bb-pin--keep { background: #3f8a2a; }
+#view-bb .bb-pin:hover { transform: scale(1.12); }
+#view-bb .bb-pin[aria-pressed="true"] { transform: scale(1.2); box-shadow: 0 0 0 3px var(--b-ink), 0 2px 10px rgba(0, 0, 28, 0.35); }
+#view-bb .bb-pin[aria-pressed="true"]::after { content: ""; position: absolute; inset: -10px; border-radius: 50%; border: 2px solid var(--b-orange); animation: bb-ping 1.6s ease-out infinite; }
+#view-bb .bb-pin--keep[aria-pressed="true"]::after { border-color: #3f8a2a; }
+@keyframes bb-ping { from { opacity: 0.9; transform: scale(0.8); } to { opacity: 0; transform: scale(1.5); } }
+#view-bb .bb-hs__panel { position: sticky; top: 120px; }
+#view-bb .bb-hs__card { border-radius: 16px; padding: 24px; }
+#view-bb .bb-hs__card[hidden] { display: none; }
+#view-bb .bb-hs__card .bb-ac__t { margin-top: 16px !important; }
+#view-bb .bb-hs__card .bb-ac__p { font-size: 16px; line-height: 26px; }
+#view-bb .bb-hs__card .bb-ac__h { margin-top: 16px !important; font-size: 14px; line-height: 22px; }
+#view-bb .bb-hs__card .bb-strip { margin: 20px 0 0 !important; width: 100%; }
+#view-bb .bb-hs__panel { display: flex; flex-direction: column; }
+#view-bb .bb-hs__ctl { order: -1; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 16px; }
+#view-bb .bb-hs__n { font-family: var(--b-mono); font-size: 13px; letter-spacing: 0.08em; }
+
+@media (max-width: 1023px) {
+  #view-bb .bb-xv__panel { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  #view-bb .bb-xv__stage { height: clamp(220px, 52vw, 420px); }
+  #view-bb .bb-hs { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  #view-bb .bb-hs__panel { position: static; order: -1; }
+  #view-bb .bb-hs__view { height: min(640px, 70vh); }
+}
+@media (max-width: 767px) {
+  #view-bb .bb-xv { margin-top: 24px; }
+  #view-bb .bb-xv__tabs { gap: 0 20px; }
+  #view-bb .bb-xv__tab { font-size: 16px; }
+  #view-bb .bb-xv__stage { border-radius: 16px; padding: 14px 14px 66px; height: clamp(240px, 74vw, 360px); }
+  #view-bb .bb-xv__zoom { inset: 14px 14px 66px; }
+  #view-bb .bb-xv__nav { right: 10px; bottom: 10px; }
+  #view-bb .bb-xv__th { width: 96px; }
+  #view-bb .bb-xv__th img { height: 54px; }
+  #view-bb .bb-hs__view { border-radius: 16px; }
+  #view-bb .bb-pin { width: 28px; height: 28px; margin: -14px 0 0 -14px; font-size: 12px; }
+  #view-bb .bb-hs__hint { margin-left: 0; flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #view-bb .bb-pin[aria-pressed="true"]::after { animation: none; }
+}
+
+/* Trend Recommendations: screenshot mosaic */
+#view-bb .bb-tD { margin-top: 32px; }
+/* D */
+#view-bb .bb-tD { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
+#view-bb .bb-tD__f { position: relative; margin: 0; border-radius: 16px; overflow: hidden; background: #fff; border: 1px solid var(--b-line); min-height: 220px; cursor: pointer; }
+#view-bb .bb-tD__f:nth-child(-n+2) { grid-column: span 3; min-height: 280px; }
+#view-bb .bb-tD__f:nth-child(n+3) { grid-column: span 2; }
+#view-bb .bb-tD__f img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+#view-bb .bb-tD__f:nth-child(n+3) img { object-fit: contain; object-position: center; padding: 12px 12px 64px; }
+#view-bb .bb-tD__f:focus-visible { outline: 2px solid var(--b-ink); outline-offset: 3px; }
+#view-bb .bb-tD__l { position: absolute; left: 12px; right: 12px; bottom: 12px; background: var(--b-ink); color: #fff; border-radius: 10px; padding: 10px 14px; }
+#view-bb .bb-tD__l b { font-size: 15px; line-height: 22px; font-weight: 500; }
+#view-bb .bb-tD__more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.3s ease, margin 0.3s ease; }
+#view-bb .bb-tD__in { display: block; overflow: hidden; min-height: 0; }
+#view-bb .bb-tD__more { overflow: hidden; }
+#view-bb .bb-tD__p { display: block; font-size: 14px; line-height: 21px; opacity: 0.9; }
+#view-bb .bb-tD__s { display: block; font-size: 12px; line-height: 18px; opacity: 0.6; margin-top: 4px; }
+#view-bb .bb-tD__f:is(:hover, :focus-visible, .is-on) .bb-tD__more { grid-template-rows: 1fr; margin-top: 6px; }
+/* brick edges: square on the outer side of the first and last tile in each row */
+#view-bb .bb-tD__f:nth-child(1), #view-bb .bb-tD__f:nth-child(3) { border-radius: 0 16px 16px 0; }
+#view-bb .bb-tD__f:nth-child(2), #view-bb .bb-tD__f:nth-child(5) { border-radius: 16px 0 0 16px; }
+@media (max-width: 1023px) {
+  #view-bb .bb-tD { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  #view-bb .bb-tD__f, #view-bb .bb-tD__f:nth-child(-n+2), #view-bb .bb-tD__f:nth-child(n+3) { grid-column: auto; }
+  #view-bb .bb-tD__f:first-child { grid-column: 1 / -1; }
+  #view-bb .bb-tD__f:nth-child(1) { border-radius: 0; }
+  #view-bb .bb-tD__f:nth-child(2), #view-bb .bb-tD__f:nth-child(4) { border-radius: 0 16px 16px 0; }
+  #view-bb .bb-tD__f:nth-child(3), #view-bb .bb-tD__f:nth-child(5) { border-radius: 16px 0 0 16px; }
+}
+@media (max-width: 767px) {
+  #view-bb .bb-tD { grid-template-columns: minmax(0, 1fr); }
+  #view-bb .bb-tD__f:first-child { grid-column: auto; }
+  #view-bb .bb-tD__f:nth-child(n) { border-radius: 0; }
+}
+
+#view-bb .bb-sub, #view-bb #bb-explore { scroll-margin-top: 120px; }
+/* Final Design: laptop + phone side by side */
+#view-bb .bb-lap__stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 220px); gap: clamp(24px, 4vw, 56px); align-items: end; }
+#view-bb .bb-ph { min-width: 0; }
+#view-bb .bb-ph__body { position: relative; padding: 9px; border-radius: 34px; background: linear-gradient(180deg, #34353b 0%, #17181b 100%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 30px 36px -10px rgba(80, 30, 0, 0.3); }
+#view-bb .bb-ph__notch { position: absolute; z-index: 2; top: 15px; left: 50%; width: 30%; height: 14px; transform: translateX(-50%); border-radius: 10px; background: #050507; }
+#view-bb .bb-ph__screen { aspect-ratio: 9 / 19.5; overflow-x: hidden; overflow-y: auto; border-radius: 26px; background: #fff; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+#view-bb .bb-ph__screen::-webkit-scrollbar { display: none; }
+#view-bb .bb-ph__screen:focus-visible { outline: 2px solid var(--b-orange); outline-offset: -2px; }
+#view-bb .bb-ph__screen img { display: block; width: 100%; height: auto; }
+#view-bb .bb-ph__lbl { margin-top: 16px; text-align: center; font-family: var(--b-mono); font-size: 12px; line-height: 20px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--b-ink); }
+@media (max-width: 767px) {
+  #view-bb .bb-lap__stage { grid-template-columns: minmax(0, 1fr); padding-bottom: 32px; }
+  #view-bb .bb-ph { width: min(220px, 64%); margin-inline: auto; }
+}
+
+
+</style></head><body>
+<title>Avni&#39;s Portfolio</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2064%2064%22%3E%3Crect%20width=%2264%22%20height=%2264%22%20rx=%2214%22%20fill=%22%23fffdf4%22/%3E%3Cg%20transform=%22translate%285%205.5%29%20scale%28.135%29%20translate%28-214%20-128%29%22%20fill=%22%233f5ba9%22%3E%3Cpolygon%20points=%22371,132%20522,515%20490,515%20371,207%20251,515%20219,515%22/%3E%3Cpath%20d=%22M335.9%20276.6A104%20104%200%201%200%20448.3%20422.8L477.4%20436.3A136%20136%200%201%201%20330.4%20245.1Z%22/%3E%3Cpolygon%20points=%22560.5,256.7%20531.5,243.3%20447.5,424.6%20476.6,438.1%22/%3E%3Ccircle%20cx=%22567%22%20cy=%22190%22%20r=%2242%22/%3E%3C/g%3E%3C/svg%3E">
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAADw0lEQVR4AbSWT4hNcRTHz71mRFaMsFGDyJ/SW1BkwcaG2UzJQpHyp6SQxYiNsiBKKUWh/JKtbNgoZSH5k4w0CDEbRBhlRuqZd53P793z3u8+9765UzPTO/ec3/mdc77fc36/O91Ygr8kGepORodPJ7XhAdXJhAo1q1pbMQJIaRBIkpHdUuv8oJt9kshy1RP7o2YsfYrx3mOl1T0B76gll1PfZKtIFMtjKlLM2NVxSe3Sv/7X30vHFgZ6EkPdsfzt3KdBkUqpn7v5VpBSwRr06PlX2X/igWw5cFfOXx+QXyNV9aa/Wue+WKZIT7ospdzNN9L/qtwEBj8Oy5GzT2Tg3ZB8+/lHbtwZlLNXXzRxIumJx3PhnHZv2WWO4cGzLxbe0Pcef5ZPX3/X13ox/SWsr8b3DMkUZXZ05JfvmNL0N62iKoHf6fhZVpZ1+WMYawrrV82TqZ1ZiE3r58ucrmmU8ZLd9a78h0vHv7N3iezsXeyDzOcXOY+5s6fLhePrpHdjt6ytzJG9W5dK366VmchSBOjUpd0DXlna5YuUuYz3n36Rg9tXyKnDq2VbzyKfFz7aEgD40KmHcujkQ59D997QB8egSohB54nTqTkl7lTn7eMrJEASwEVdMgkKEIfOE6fgef7Ql0vAKWOXJlunJBkoNsfAHgTzpuC0BnFImMc6lP8IkOhScEYOEAnY6FCssAvAbN8FNcyXp3MIvPFxAAJghSrLZnl/+DByTCH0u4AQNcK9VjtDwBKb4G99fEXfewPzjuDBHsvwGFzJ7slrIVDvno1QisCJsQ5d2rXpcA+7SDIELKhZtE7I1rYfasgxBY4hnAJTDOOK7AaBMJlg66RMIUiQw2vrGuNfjGtMaRCwIpZhhWzdTldaLmgZ0lavQcAcaP77oZF242cfgXxFLyr2eCVDwIpwnhQaTyeQIIcaZUgTi2QItCa2rknIE6dvgEvPHvKt9ykvx3wZAnRBB2yaxm4ngBm4xTklZPZYOkOAYDowvWHH7bYfoIBz84lHzh1bg/IfK94o8YglkpcWR0GzTTsdLZfSaVcIMWh8reDhBImzGoVasfkovWUB/a9+eJPLd+/aZv3yWeLXTMUpEQRQND42LRbw+rr+/jslzLqtjMqtWOLqRQuCNWdvlw9tRPCHwrgRYiwfDRHisKmHLpBEOqoX4yiaOShxtIegc0fXCIIdCiD4Q/FA6adZGIttccSwzpU42gt2zGYUzbiSkkhYT7powx5TgTwB1eIdcXWh1OSM6OXANxHSqFGveUaPfIHHSjf+AQAA//8DPTiPAAAABklEQVQDADTQ5ZJ5qsRpAAAAAElFTkSuQmCC">
 <link rel="apple-touch-icon" href="data:image/png;base64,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">
@@ -1529,7 +1672,7 @@
   position: relative; display: flex; align-items: center; min-height: min(880px, 100svh);
   padding-left: max(var(--gutter), calc((100% - var(--content-max)) / 2), env(safe-area-inset-left, 0px));
   padding-right: max(var(--gutter), calc((100% - var(--content-max)) / 2), env(safe-area-inset-right, 0px));
-  background: linear-gradient(200deg, #80b8fd 0%, #9d5ae2 100%);
+  background: radial-gradient(120% 90% at 50% 0%, #d4e3ff 0%, #b3ccfd 45%, #b29ded 100%);
   color: var(--w-ink); scroll-margin-top: 0;
 }
 .wb-hero__inner { width: 100%; max-width: 552px; display: flex; flex-direction: column; gap: 20px; }
@@ -1769,7 +1912,7 @@
   position: relative; display: flex; align-items: center; min-height: min(880px, 100svh);
   padding-left: max(var(--gutter), calc((100% - var(--content-max)) / 2), env(safe-area-inset-left, 0px));
   padding-right: max(var(--gutter), calc((100% - var(--content-max)) / 2), env(safe-area-inset-right, 0px));
-  background: var(--b-orange); color: var(--b-ink); scroll-margin-top: 0;
+  background: radial-gradient(120% 90% at 50% 0%, #fff0dd 0%, var(--b-apricot) 45%, var(--b-peach) 100%); color: var(--b-ink); scroll-margin-top: 0;
 }
 .bb-hero__inner { width: 100%; max-width: 560px; display: flex; flex-direction: column; gap: 20px; }
 .bb-hero__title { font-size: 48px; line-height: 56px; font-weight: 600; letter-spacing: -0.72px; }
@@ -2018,6 +2161,15 @@
 
 /* Highlighted project: its tags take the colour of the thumbnail (Klockit! navy, Ecotourism green) */
 .card--project:is(:hover, :focus-within) .tag { border-color: var(--t, var(--s1)); }
+/* Active card: a clear 2px stroke in its own thumbnail colour, so it stands out while the others step back. Drawn as a ring, so nothing shifts. */
+@media (hover: hover) {
+  .card--project { transition: box-shadow 0.2s ease, border-color 0.2s ease, opacity 0.2s ease; }
+  .card--project:is(:hover, :focus-within) {
+    border-color: var(--ring, var(--t, var(--s1)));
+    box-shadow: 0 0 0 2px var(--ring, var(--t, var(--s1))), 0 18px 36px -20px color-mix(in srgb, var(--ring, var(--t, var(--s1))) 70%, transparent);
+  }
+}
+@media (prefers-reduced-motion: reduce) { .card--project { transition: none; } }
 
 /* Pointer devices, tablet and up: description sits over the thumbnail, hidden until hover/focus */
 @media (hover: hover) and (pointer: fine) and (min-width: 768px) {
@@ -3082,7 +3234,7 @@ mq.addEventListener("pointerleave",function(){go(1);if(hint){hint.textContent=ba
     </div>
     <div class="grid grid--2">
 
-      <article class="card card--project" style="--s1:#00233e;--s2:#003f80;--t:#14264a">
+      <article class="card card--project" style="--s1:#00233e;--s2:#003f80;--t:#14264a;--ring:#a4b8ee">
         <div class="card__cover card__cover--device card__cover--cycle" style="background:radial-gradient(120% 95% at 50% 0%, #d3defa 0%, #a4b8ee 55%, #8299e0 100%)" role="img" aria-label="Klockit! app screens: home with the free home audit, welcome, and preventive plans"><div class="dev dev--phone"><div class="dev__screen"><img class="is-on" src="klockit/step-03.webp" alt="" loading="lazy"><img src="klockit/step-01.webp" alt="" loading="lazy"><img src="klockit/step-08.webp" alt="" loading="lazy"></div></div></div>
         <div class="card__body">
           <h3 class="card__title"><a class="card__link" href="#klockit">Klockit!: Preventive Care for Urban Homes</a></h3>
@@ -3098,7 +3250,7 @@ mq.addEventListener("pointerleave",function(){go(1);if(hint){hint.textContent=ba
         </div>
       </article>
 
-      <article class="card card--project" style="--s1:#f2b632;--s2:#9fb94f;--t:#7f9a2c">
+      <article class="card card--project" style="--s1:#f2b632;--s2:#9fb94f;--t:#7f9a2c;--ring:#c7d878">
         <div class="card__cover card__cover--device card__cover--cycle" style="background:radial-gradient(120% 95% at 50% 0%, #eaf2b8 0%, #c7d878 55%, #a9c05a 100%)" role="img" aria-label="OneVan screens: the dashboard, the season wheel and ecological ceiling, the capacity talk, and the Conservation Promise"><div class="dev dev--laptop"><div class="dev__lid"><span class="dev__cam" aria-hidden="true"></span><div class="dev__view"><div class="dev__screen"><img class="is-on" src="onevan/dashboard.webp" alt="" loading="lazy"><img src="onevan/seasons.webp" alt="" loading="lazy"><img src="onevan/resource.webp" alt="" loading="lazy"><img src="onevan/promise.webp" alt="" loading="lazy"></div><span class="dev__glare" aria-hidden="true"></span></div></div><div class="dev__base" aria-hidden="true"></div></div></div>
         <div class="card__body">
           <h3 class="card__title"><a class="card__link" href="#ecotourism">Redefining Ecotourism with OneVan</a></h3>
@@ -3114,8 +3266,8 @@ mq.addEventListener("pointerleave",function(){go(1);if(hint){hint.textContent=ba
         </div>
       </article>
 
-      <article class="card card--project" style="--s1:#ff6f32;--s2:#ffb27a">
-        <div class="card__cover card__cover--device" style="background:radial-gradient(120% 95% at 50% 0%, #ffe6cc 0%, #fbb98a 55%, #f39a6b 100%)" role="img" aria-label="Final redesigned referral page for Brick &amp; Bolt"><div class="dev dev--laptop"><div class="dev__lid"><span class="dev__cam" aria-hidden="true"></span><div class="dev__view"><div class="dev__screen"><img src="assets/c34427fe543239b4b3431f7ad809b587.jpg" alt="" loading="lazy"></div><span class="dev__glare" aria-hidden="true"></span></div></div><div class="dev__base" aria-hidden="true"></div></div></div>
+      <article class="card card--project" style="--s1:#ff6f32;--s2:#ffb27a;--ring:#fac39c">
+        <div class="card__cover card__cover--device" style="background:radial-gradient(120% 95% at 50% 0%, #ffe4c8 0%, #fac39c 55%, #f4a684 100%)" role="img" aria-label="Final redesigned referral page for Brick &amp; Bolt"><div class="dev dev--laptop"><div class="dev__lid"><span class="dev__cam" aria-hidden="true"></span><div class="dev__view"><div class="dev__screen"><img src="assets/a4aaa9983e0f12aaf9202a9b57c520cd.webp" alt="" loading="lazy"></div><span class="dev__glare" aria-hidden="true"></span></div></div><div class="dev__base" aria-hidden="true"></div></div></div>
         <div class="card__body">
           <h3 class="card__title"><a class="card__link" href="#brickbolt">Referral Experience for Brick &amp; Bolt</a></h3>
           <div class="card__text">
@@ -3130,9 +3282,8 @@ mq.addEventListener("pointerleave",function(){go(1);if(hint){hint.textContent=ba
         </div>
       </article>
 
-      <article class="card card--project" style="--s1:#a259f0;--s2:#7fb2ff">
-        <!-- Stand-in gradient. The real cover image from Figma goes here once it is embedded. -->
-        <div class="card__cover card__cover--gradient card__cover--muted" role="img" aria-label="Word-by-word project cover"></div>
+      <article class="card card--project" style="--s1:#a8322a;--s2:#f2b33d;--ring:#b3ccfd">
+        <div class="card__cover card__cover--device card__cover--cycle" style="background:radial-gradient(120% 95% at 50% 0%, #d4e3ff 0%, #b3ccfd 55%, #b29ded 100%)" role="img" aria-label="Chowk app screens: the Chowk home with language games, the caption game, and the Chabutara community feed"><div class="dev dev--phone"><div class="dev__screen"><img class="is-on" src="wbw/home.webp" alt="" loading="lazy"><img src="wbw/caption.webp" alt="" loading="lazy"><img src="wbw/chabutara.webp" alt="" loading="lazy"></div></div></div>
         <div class="card__body">
           <h3 class="card__title"><a class="card__link" href="#wordbyword">Word-by-word: Bridging digital divide</a></h3>
           <div class="card__text">
@@ -4197,6 +4348,10 @@ render();
       <li><a href="#bb-final"><span class="dotnav__dot"></span><span class="dotnav__label">Final Design</span></a></li>
     </ul>
   </nav>
+  <dialog class="bb-lb" id="bb-lb" aria-label="Enlarged version">
+    <form method="dialog" class="bb-lb__bar"><p class="bb-lb__cap" id="bb-lb-cap"></p><button class="bb-lb__x" value="close">Close</button></form>
+    <img id="bb-lb-img" alt="">
+  </dialog>
   <header class="bb-hero" id="bb-top">
     <div class="bb-hero__inner">
       <h1 class="bb-hero__title">Revamping Brick&amp;Bolt&rsquo;s Referral Web Experience</h1>
@@ -4225,10 +4380,11 @@ render();
         <div><p class="bb-eyebrow">Audit</p><h2 class="bb-h2" id="bb-audit-t">What was wrong with the live page?</h2></div>
         <div>
           <h3 class="bb-h3">UX Audit: 10 Usability Heuristics</h3>
-          <div class="bb-audit">
-            <div class="bb-audit__col bb-audit__col--l"><article class="bb-ac"><span class="bb-pill bb-pill--fix">To Fix</span><h4 class="bb-ac__t">Ambiguous banner</h4><p class="bb-ac__p">The headline isn&rsquo;t catchy, never says &ldquo;referral&rdquo; and has no call to action. 7/10 employees assumed the people in the image as spouses, rather than friends who would refer each other.</p><p class="bb-ac__h">Heuristic: Recognition Rather Than Recall<br>Aim: To reduce the cognitive load on the user</p></article><article class="bb-ac"><span class="bb-pill bb-pill--fix">To Fix</span><h4 class="bb-ac__t">No introduction to the programme</h4><p class="bb-ac__p">When asked a few non-product team employees what they inferred from &lsquo;referrals&rsquo;, many people related it to &lsquo;job-referrals&rsquo;. Customers from other walks of life can misread it too.</p><p class="bb-ac__h">Heuristic: Match Between System and Real World<br>Aim: The design should speak the users&rsquo; language.</p></article><article class="bb-ac"><span class="bb-pill bb-pill--keep">To Keep</span><h4 class="bb-ac__t">Add multiple references</h4><p class="bb-ac__p">It saves time and lets one submission bring in several leads. Referrers include brokers and professionals who know many prospects.</p><p class="bb-ac__h">Heuristic: Flexibility and Efficiency of Use<br>Aim: To provide accelerators by tailoring content and functionality for individual users.</p></article><article class="bb-ac"><span class="bb-pill bb-pill--keep">To Keep</span><h4 class="bb-ac__t">Footer link</h4><p class="bb-ac__p">Footer link helps the user to discover or navigate back to the Referral page.</p><p class="bb-ac__h">Heuristic: Flexibility and Efficiency of Use<br>Aim: To provide accelerators by tailoring content and functionality for individual users.</p></article><article class="bb-ac"><span class="bb-pill bb-pill--fix">To Fix</span><h4 class="bb-ac__t">Referral policy page</h4><p class="bb-ac__p">Important terms live on a separate Referral Policy page. They belong in the FAQs, where people already look for answers.</p><p class="bb-ac__h">Heuristic: Help and Documentation<br>Aim: Provide &lsquo;reactive help&rsquo; to answer questions, troubleshoot user problems, or provide detailed documentation and materials.</p></article></div>
-            <div class="bb-audit__mid">
-              <div class="bb-page" role="group" aria-label="Screenshots of the live referral page, top to bottom">
+          <p class="bb-hs__sum"><span class="bb-pill bb-pill--fix">7 To Fix</span><span class="bb-pill bb-pill--keep">3 To Keep</span></p>
+          <div class="bb-hs" id="bb-hs">
+            <div class="bb-hs__view" tabindex="0" role="region" aria-label="Live referral page, March 2025, with ten numbered findings. Scroll to see the whole page.">
+              <div class="bb-hs__in">
+                <div class="bb-page bb-hs__page">
                 <img src="assets/36d522dc0d6d6fd1cd0e3ed654c97457.jpg" alt="Live referral page header and banner: &ldquo;Earn Upto 1 Lac Per Month&rdquo; over a photo of two people with a piggy bank." width="2880" height="1044" loading="lazy" decoding="async">
                 <img src="assets/f6ec37695b17e5a21bc610af8b0fc1f7.jpg" alt="Live page section &ldquo;How to become a referral partner&rdquo; with three tightly packed steps." width="2880" height="510" loading="lazy" decoding="async">
                 <img src="assets/d35faba3a0903b176a6455bfd34c0d34.jpg" alt="Live page form titled Details, asking for name, email and mobile number." width="2744" height="972" loading="lazy" decoding="async">
@@ -4236,9 +4392,14 @@ render();
                 <span class="bb-page__cond"><img src="assets/2a2e830eec5a03f4d1e1a86f9a17a8f7.jpg" alt="Live page &ldquo;Conditions Apply&rdquo; section with the terms, and a floating Refer Now &amp; Earn button." width="2880" height="1102" loading="lazy" decoding="async"></span>
                 <span class="bb-page__foot"><img src="assets/01b4b51b4205ead7551a06d0733bbf06.jpg" alt="Live page footer with site links, contact details and app store badges." width="2874" height="1026" loading="lazy" decoding="async"></span>
               </div>
-              <figure class="bb-strip"><img src="assets/e648544718431200a984570a91d1e1fb.jpg" alt="The &ldquo;How to become a referral partner&rdquo; steps with the floating Refer Now &amp; Earn button sitting on top of the text." width="2490" height="436" loading="lazy" decoding="async"><figcaption>The floating button covers the steps.</figcaption></figure>
+                <button type="button" class="bb-pin" style="left:10%;top:11.3%" aria-pressed="true" aria-controls="bb-hs-c1" aria-label="1. Ambiguous banner">1</button><button type="button" class="bb-pin" style="left:46%;top:20.4%" aria-pressed="false" aria-controls="bb-hs-c2" aria-label="2. No introduction to the programme">2</button><button type="button" class="bb-pin" style="left:93%;top:24.5%" aria-pressed="false" aria-controls="bb-hs-c3" aria-label="3. Cluttered steps">3</button><button type="button" class="bb-pin" style="left:24%;top:33.7%" aria-pressed="false" aria-controls="bb-hs-c4" aria-label="4. Unstructured form">4</button><button type="button" class="bb-pin bb-pin--keep" style="left:23%;top:58.6%" aria-pressed="false" aria-controls="bb-hs-c5" aria-label="5. Add multiple references">5</button><button type="button" class="bb-pin" style="left:62%;top:68.6%" aria-pressed="false" aria-controls="bb-hs-c6" aria-label="6. Missing FAQs">6</button><button type="button" class="bb-pin" style="left:50%;top:79.1%" aria-pressed="false" aria-controls="bb-hs-c7" aria-label="7. Hovering CTA">7</button><button type="button" class="bb-pin bb-pin--keep" style="left:33%;top:85.5%" aria-pressed="false" aria-controls="bb-hs-c8" aria-label="8. Footer link">8</button><button type="button" class="bb-pin bb-pin--keep" style="left:87%;top:91.2%" aria-pressed="false" aria-controls="bb-hs-c9" aria-label="9. Two channels to chat">9</button><button type="button" class="bb-pin" style="left:33.5%;top:96.2%" aria-pressed="false" aria-controls="bb-hs-c10" aria-label="10. Referral policy page">10</button>
+              </div>
             </div>
-            <div class="bb-audit__col bb-audit__col--r"><article class="bb-ac"><span class="bb-pill bb-pill--fix">To Fix</span><h4 class="bb-ac__t">Cluttered steps</h4><p class="bb-ac__p">The steps to become a referral partner are packed together with tight line spacing, and they don&rsquo;t match the updated process in the PRD.</p><p class="bb-ac__h">Heuristic: Aesthetic and Minimalist Design<br>Aim: To reduce the &lsquo;noise&rsquo; in the design</p></article><article class="bb-ac"><span class="bb-pill bb-pill--fix">To Fix</span><h4 class="bb-ac__t">Unstructured form</h4><p class="bb-ac__p">Nothing separates the referrer&rsquo;s details from the referee&rsquo;s. Fields don&rsquo;t line up, white space is uneven and the text under Submit is cramped.</p><p class="bb-ac__h">Heuristic: Match Between System and Real World<br>Aim: To make information appear in a natural &amp; logical order.</p></article><article class="bb-ac"><span class="bb-pill bb-pill--fix">To Fix</span><h4 class="bb-ac__t">Missing FAQs</h4><p class="bb-ac__p">The process of referring has multiple stages and longer timeline depending on multiple stakeholders. The visitors are bound to have doubts which can be possible resolved in the website by listing the FAQs.</p><p class="bb-ac__h">Heuristic: Help and Documentation<br>Aim: Provide &lsquo;reactive help&rsquo; to answer questions, troubleshoot user problems, or provide detailed documentation and materials.</p></article><article class="bb-ac"><span class="bb-pill bb-pill--keep">To Keep</span><h4 class="bb-ac__t">Two channels to chat</h4><p class="bb-ac__p">Users can either chat with the website chatbot, or through WhatsApp bot.</p><p class="bb-ac__h">Heuristic: Flexibility and Efficiency of Use<br>Aim: To provide accelerators by tailoring content and functionality for individual users.</p></article><article class="bb-ac"><span class="bb-pill bb-pill--fix">To Fix</span><h4 class="bb-ac__t">Hovering CTA</h4><p class="bb-ac__p">The floating CTA often blocks the text from the users.</p><p class="bb-ac__h">Heuristic: Aesthetic and Minimalist Design<br>Aim: Don&rsquo;t let unnecessary elements distract users from the information they really want.</p></article></div>
+            <div class="bb-hs__panel" aria-live="polite">
+              <article class="bb-ac bb-hs__card" id="bb-hs-c1"><span class="bb-pill bb-pill--fix">To Fix</span><h4 class="bb-ac__t">Ambiguous banner</h4><p class="bb-ac__p">The headline isn&rsquo;t catchy, never says &ldquo;referral&rdquo; and has no call to action. 7/10 employees assumed the people in the image as spouses, rather than friends who would refer each other.</p><p class="bb-ac__h">Heuristic: Recognition Rather Than Recall<br>Aim: To reduce the cognitive load on the user</p></article><article class="bb-ac bb-hs__card" id="bb-hs-c2" hidden><span class="bb-pill bb-pill--fix">To Fix</span><h4 class="bb-ac__t">No introduction to the programme</h4><p class="bb-ac__p">When asked a few non-product team employees what they inferred from &lsquo;referrals&rsquo;, many people related it to &lsquo;job-referrals&rsquo;. Customers from other walks of life can misread it too.</p><p class="bb-ac__h">Heuristic: Match Between System and Real World<br>Aim: The design should speak the users&rsquo; language.</p></article><article class="bb-ac bb-hs__card" id="bb-hs-c3" hidden><span class="bb-pill bb-pill--fix">To Fix</span><h4 class="bb-ac__t">Cluttered steps</h4><p class="bb-ac__p">The steps to become a referral partner are packed together with tight line spacing, and they don&rsquo;t match the updated process in the PRD.</p><p class="bb-ac__h">Heuristic: Aesthetic and Minimalist Design<br>Aim: To reduce the &lsquo;noise&rsquo; in the design</p></article><article class="bb-ac bb-hs__card" id="bb-hs-c4" hidden><span class="bb-pill bb-pill--fix">To Fix</span><h4 class="bb-ac__t">Unstructured form</h4><p class="bb-ac__p">Nothing separates the referrer&rsquo;s details from the referee&rsquo;s. Fields don&rsquo;t line up, white space is uneven and the text under Submit is cramped.</p><p class="bb-ac__h">Heuristic: Match Between System and Real World<br>Aim: To make information appear in a natural &amp; logical order.</p></article><article class="bb-ac bb-hs__card" id="bb-hs-c5" hidden><span class="bb-pill bb-pill--keep">To Keep</span><h4 class="bb-ac__t">Add multiple references</h4><p class="bb-ac__p">It saves time and lets one submission bring in several leads. Referrers include brokers and professionals who know many prospects.</p><p class="bb-ac__h">Heuristic: Flexibility and Efficiency of Use<br>Aim: To provide accelerators by tailoring content and functionality for individual users.</p></article><article class="bb-ac bb-hs__card" id="bb-hs-c6" hidden><span class="bb-pill bb-pill--fix">To Fix</span><h4 class="bb-ac__t">Missing FAQs</h4><p class="bb-ac__p">The process of referring has multiple stages and longer timeline depending on multiple stakeholders. The visitors are bound to have doubts which can be possible resolved in the website by listing the FAQs.</p><p class="bb-ac__h">Heuristic: Help and Documentation<br>Aim: Provide &lsquo;reactive help&rsquo; to answer questions, troubleshoot user problems, or provide detailed documentation and materials.</p></article><article class="bb-ac bb-hs__card" id="bb-hs-c7" hidden><span class="bb-pill bb-pill--fix">To Fix</span><h4 class="bb-ac__t">Hovering CTA</h4><p class="bb-ac__p">The floating CTA often blocks the text from the users.</p><p class="bb-ac__h">Heuristic: Aesthetic and Minimalist Design<br>Aim: Don&rsquo;t let unnecessary elements distract users from the information they really want.</p>
+                <figure class="bb-strip"><img src="assets/e648544718431200a984570a91d1e1fb.jpg" alt="The &ldquo;How to become a referral partner&rdquo; steps with the floating Refer Now &amp; Earn button sitting on top of the text." width="2490" height="436" loading="lazy" decoding="async"><figcaption>The floating button covers the steps.</figcaption></figure></article><article class="bb-ac bb-hs__card" id="bb-hs-c8" hidden><span class="bb-pill bb-pill--keep">To Keep</span><h4 class="bb-ac__t">Footer link</h4><p class="bb-ac__p">Footer link helps the user to discover or navigate back to the Referral page.</p><p class="bb-ac__h">Heuristic: Flexibility and Efficiency of Use<br>Aim: To provide accelerators by tailoring content and functionality for individual users.</p></article><article class="bb-ac bb-hs__card" id="bb-hs-c9" hidden><span class="bb-pill bb-pill--keep">To Keep</span><h4 class="bb-ac__t">Two channels to chat</h4><p class="bb-ac__p">Users can either chat with the website chatbot, or through WhatsApp bot.</p><p class="bb-ac__h">Heuristic: Flexibility and Efficiency of Use<br>Aim: To provide accelerators by tailoring content and functionality for individual users.</p></article><article class="bb-ac bb-hs__card" id="bb-hs-c10" hidden><span class="bb-pill bb-pill--fix">To Fix</span><h4 class="bb-ac__t">Referral policy page</h4><p class="bb-ac__p">Important terms live on a separate Referral Policy page. They belong in the FAQs, where people already look for answers.</p><p class="bb-ac__h">Heuristic: Help and Documentation<br>Aim: Provide &lsquo;reactive help&rsquo; to answer questions, troubleshoot user problems, or provide detailed documentation and materials.</p></article>
+              <div class="bb-hs__ctl"><button type="button" class="bb-xv__btn" data-step="-1" aria-label="Previous finding">&larr;</button><span class="bb-hs__n">1 / 10</span><button type="button" class="bb-xv__btn" data-step="1" aria-label="Next finding">&rarr;</button></div>
+            </div>
           </div>
         </div>
         <div>
@@ -4264,7 +4425,7 @@ render();
         </div>
         <div>
           <h3 class="bb-h3">Trend Recommendations</h3>
-          <div class="bb-trends"><article class="bb-tc"><h4 class="bb-tc__k">Success stories and testimonials</h4><p class="bb-tc__p">Real earnings from real referrers build credibility, motivate others and show that people like them are already benefiting.</p><div class="bb-tc__img"><img src="assets/e99651075800d79dc12d730f8abc695c.jpg" alt="A referral leaderboard listing ten referrers with their points and earnings." width="2200" height="1236" loading="lazy" decoding="async"></div><p class="bb-tc__s">Source: Cuvette.tech</p></article><article class="bb-tc"><h4 class="bb-tc__k">Footer call to action</h4><p class="bb-tc__p">A compelling heading and a strong button catch people who are about to leave.</p><div class="bb-tc__img"><img src="assets/c87deecc8aa60e707cc7bdd039f49741.jpg" alt="A footer banner reading &ldquo;Let&rsquo;s be partners in success&rdquo; with an Earn now button." width="1836" height="420" loading="lazy" decoding="async"><img src="assets/d1d889e6248268b446dee85de5b6ab68.jpg" alt="A blue banner reading &ldquo;Join our Affiliate Programme&rdquo; with an Apply now button." width="1468" height="418" loading="lazy" decoding="async"></div><p class="bb-tc__s">Source: Hostinger, Skyscanner</p></article><article class="bb-tc"><h4 class="bb-tc__k">Personalisation</h4><p class="bb-tc__p">Referral codes with the user&rsquo;s name, pre-written messages to send to friends, and exclusive emails for loyal customers.</p><div class="bb-tc__img"><img src="assets/48a989fd8fb13ae499e19217b30a554f.jpg" alt="Fabletics referral page: &ldquo;Give a deal. Get $40&rdquo;, with a pre-written message and share buttons." width="1760" height="1002" loading="lazy" decoding="async"></div><p class="bb-tc__s">Source: Fabletics</p></article><div class="bb-tc bb-tc--fill" aria-hidden="true"></div><article class="bb-tc"><h4 class="bb-tc__k">Visibility</h4><p class="bb-tc__p">Links in first-level menus, floating buttons, footers and dashboards. Emails and newsletters as reminders when customers feel &lsquo;good&rsquo;.</p><div class="bb-tc__img"><img src="assets/0c0612cadb70478d324506790dc0c42f.jpg" alt="Google Workspace page: &ldquo;Earn rewards by referring Google Workspace&rdquo;." width="2876" height="1364" loading="lazy" decoding="async"></div><p class="bb-tc__s">Source: Google</p></article><article class="bb-tc"><h4 class="bb-tc__k">Leadership testimonials</h4><p class="bb-tc__p">When leaders endorse the programme and explain its purpose, it feels like a company commitment and not a marketing tactic.</p><div class="bb-tc__img"><img src="assets/8b00a1b86444160a6d320a1d439743cf.jpg" alt="A quote from a Keller Williams regional director about the referral programme." width="2880" height="1002" loading="lazy" decoding="async"></div><p class="bb-tc__s">Source: Keller Williams</p></article><div class="bb-tc bb-tc--fill" aria-hidden="true"></div></div>
+          <div class="bb-tD" id="bb-tD"><figure class="bb-tD__f" tabindex="0"><img src="assets/d215a209abb4f002d34d7731a4434100.webp" alt="A referral leaderboard listing ten referrers with their points and earnings." width="2079" height="1120" loading="lazy" decoding="async"><figcaption class="bb-tD__l"><b>Success stories and testimonials</b><span class="bb-tD__more"><span class="bb-tD__in"><span class="bb-tD__p">Real earnings from real referrers build credibility, motivate others and show that people like them are already benefiting.</span><span class="bb-tD__s">Source: Cuvette.tech</span></span></span></figcaption></figure><figure class="bb-tD__f" tabindex="0"><img src="assets/48a989fd8fb13ae499e19217b30a554f.jpg" alt="Fabletics referral page: “Give a deal. Get $40”, with a pre-written message and share buttons." width="1760" height="1002" loading="lazy" decoding="async"><figcaption class="bb-tD__l"><b>Personalisation</b><span class="bb-tD__more"><span class="bb-tD__in"><span class="bb-tD__p">Referral codes with the user’s name, pre-written messages to send to friends, and exclusive emails for loyal customers.</span><span class="bb-tD__s">Source: Fabletics</span></span></span></figcaption></figure><figure class="bb-tD__f" tabindex="0"><img src="assets/c87deecc8aa60e707cc7bdd039f49741.jpg" alt="A footer banner reading “Let’s be partners in success” with an Earn now button." width="1836" height="420" loading="lazy" decoding="async"><figcaption class="bb-tD__l"><b>Footer call to action</b><span class="bb-tD__more"><span class="bb-tD__in"><span class="bb-tD__p">A compelling heading and a strong button catch people who are about to leave.</span><span class="bb-tD__s">Source: Hostinger, Skyscanner</span></span></span></figcaption></figure><figure class="bb-tD__f" tabindex="0"><img src="assets/0c0612cadb70478d324506790dc0c42f.jpg" alt="Google Workspace page: “Earn rewards by referring Google Workspace”." width="2876" height="1364" loading="lazy" decoding="async"><figcaption class="bb-tD__l"><b>Visibility</b><span class="bb-tD__more"><span class="bb-tD__in"><span class="bb-tD__p">Links in first-level menus, floating buttons, footers and dashboards. Emails and newsletters as reminders when customers feel ‘good’.</span><span class="bb-tD__s">Source: Google</span></span></span></figcaption></figure><figure class="bb-tD__f" tabindex="0"><img src="assets/8b00a1b86444160a6d320a1d439743cf.jpg" alt="A quote from a Keller Williams regional director about the referral programme." width="2880" height="1002" loading="lazy" decoding="async"><figcaption class="bb-tD__l"><b>Leadership testimonials</b><span class="bb-tD__more"><span class="bb-tD__in"><span class="bb-tD__p">When leaders endorse the programme and explain its purpose, it feels like a company commitment and not a marketing tactic.</span><span class="bb-tD__s">Source: Keller Williams</span></span></span></figcaption></figure></div>
         </div>
       </div>
     </section>
@@ -4276,18 +4437,91 @@ render();
           <h3 class="bb-h3">AIDA (Iteration 01)</h3>
           <p class="bb-p" style="margin-top:28px">The AIDA Model, which stands for <b>Attention, Interest, Desire, and Action</b> model, is an advertising effect model that identifies the stages that an individual goes through during the process of purchasing a product or service.</p>
           <div class="bb-aida">
-            <div class="bb-aida__l" aria-hidden="true"><div class="bb-st" style="--y:0%"><i aria-hidden="true">A</i><span>Attraction</span></div><div class="bb-st" style="--y:15.5%"><i aria-hidden="true">I</i><span>Interest</span></div><div class="bb-st" style="--y:27%"><i aria-hidden="true">D</i><span>Desire</span></div><div class="bb-st" style="--y:47.9%"><i aria-hidden="true">A</i><span>Action</span></div></div>
+            <div class="bb-aida__l" aria-hidden="true"><div class="bb-st" style="--y:1.44%"><i aria-hidden="true">A</i><span>Attraction</span></div><div class="bb-st" style="--y:15.5%"><i aria-hidden="true">I</i><span>Interest</span></div><div class="bb-st" style="--y:27%"><i aria-hidden="true">D</i><span>Desire</span></div><div class="bb-st" style="--y:47.9%"><i aria-hidden="true">A</i><span>Action</span></div></div>
             <div class="bb-aida__mid"><img src="assets/3c5800c42864b2ead44011929b359d08.jpg" alt="First redesign of the referral page, top to bottom: banner &ldquo;Earn upto &#8377;1,00,000 &amp; Help Someone Build with Us!&rdquo;, three easy steps, three champions, a co-founder&rsquo;s word, the referral form, an app download banner, FAQs and a closing call to action." width="1328" height="4096" loading="lazy" decoding="async"></div>
-            <div class="bb-aida__r"><article class="bb-ac bb-an" style="--y:0%"><span class="bb-an__st">Attraction</span><h4 class="bb-ac__t">Banner</h4><ul class="bb-an__l"><li>Headline gives two benefits: help a friend, earn up to &#8377;1,00,000</li><li>Photo of friends toasting feels warm and trusted</li><li>&ldquo;Refer Now &amp; Earn&rdquo; button is in the first view</li></ul></article><article class="bb-ac bb-an" style="--y:14.2%"><span class="bb-an__st">Interest</span><h4 class="bb-ac__t">Process</h4><ul class="bb-an__l"><li>&ldquo;3 Easy Steps&rdquo; makes referring feel simple</li><li>Refer, Relax, Rewards are easy to remember</li><li>&ldquo;Relax&rdquo;: the team does the hard work</li></ul></article><article class="bb-ac bb-an" style="--y:27%"><span class="bb-an__st">Desire</span><h4 class="bb-ac__t">The champions</h4><ul class="bb-an__l"><li>Big earnings can sound too good to be true</li><li>A real leaderboard makes it believable</li></ul></article><article class="bb-ac bb-an" style="--y:37.2%"><h4 class="bb-ac__t">Cofounder&rsquo;s word</h4><ul class="bb-an__l"><li>A leader&rsquo;s voice builds comfort before the form</li><li>Placeholder until the co-founder&rsquo;s words arrive</li></ul></article><article class="bb-ac bb-an" style="--y:47.9%"><span class="bb-an__st">Action</span><h4 class="bb-ac__t">The form</h4><ul class="bb-an__l"><li>Clean layout lowers the effort</li><li>Two parts: reference details, your details</li><li>Image adds appeal</li></ul></article><article class="bb-ac bb-an" style="--y:67.2%"><h4 class="bb-ac__t">Download the app</h4><ul class="bb-an__l"><li>Track referrals in the app after submitting</li></ul></article><article class="bb-ac bb-an" style="--y:78.5%"><h4 class="bb-ac__t">FAQ</h4><ul class="bb-an__l"><li>Five questions: eligibility, limits, payout, commission, tracking</li><li>Replaces the separate policy page</li></ul></article><article class="bb-ac bb-an" style="--y:91.2%"><h4 class="bb-ac__t">Footer call to action</h4><ul class="bb-an__l"><li>&ldquo;Let&rsquo;s Partner Up!&rdquo; is a last nudge</li><li>Sends the reader back to the form</li></ul></article></div>
+            <div class="bb-aida__r"><article class="bb-ac bb-an" style="--y:1.44%"><span class="bb-an__st">Attraction</span><h4 class="bb-ac__t">Banner</h4><ul class="bb-an__l"><li>Headline gives two benefits: help a friend, earn up to &#8377;1,00,000</li><li>Photo of friends toasting feels warm and trusted</li><li>&ldquo;Refer Now &amp; Earn&rdquo; button is in the first view</li></ul></article><article class="bb-ac bb-an" style="--y:14.2%"><span class="bb-an__st">Interest</span><h4 class="bb-ac__t">Process</h4><ul class="bb-an__l"><li>&ldquo;3 Easy Steps&rdquo; makes referring feel simple</li><li>Refer, Relax, Rewards are easy to remember</li><li>&ldquo;Relax&rdquo;: the team does the hard work</li></ul></article><article class="bb-ac bb-an" style="--y:27%"><span class="bb-an__st">Desire</span><h4 class="bb-ac__t">The champions</h4><ul class="bb-an__l"><li>Big earnings can sound too good to be true</li><li>A real leaderboard makes it believable</li></ul></article><article class="bb-ac bb-an" style="--y:37.2%"><h4 class="bb-ac__t">Cofounder&rsquo;s word</h4><ul class="bb-an__l"><li>A leader&rsquo;s voice builds comfort before the form</li><li>Placeholder until the co-founder&rsquo;s words arrive</li></ul></article><article class="bb-ac bb-an" style="--y:47.9%"><span class="bb-an__st">Action</span><h4 class="bb-ac__t">The form</h4><ul class="bb-an__l"><li>Clean layout lowers the effort</li><li>Two parts: reference details, your details</li><li>Image adds appeal</li></ul></article><article class="bb-ac bb-an" style="--y:67.2%"><h4 class="bb-ac__t">Download the app</h4><ul class="bb-an__l"><li>Track referrals in the app after submitting</li></ul></article><article class="bb-ac bb-an" style="--y:78.5%"><h4 class="bb-ac__t">FAQ</h4><ul class="bb-an__l"><li>Five questions: eligibility, limits, payout, commission, tracking</li><li>Replaces the separate policy page</li></ul></article><article class="bb-ac bb-an" style="--y:91.2%"><h4 class="bb-ac__t">Footer call to action</h4><ul class="bb-an__l"><li>&ldquo;Let&rsquo;s Partner Up!&rdquo; is a last nudge</li><li>Sends the reader back to the form</li></ul></article></div>
           </div>
         </div>
-      </div>
-    </section>
+        <div id="bb-feedback" class="bb-sub">
+          <h3 class="bb-h3" id="bb-feedback-t">Feedback</h3>
+          <table class="bb-t bb-t--fb" style="margin-top:32px"><thead><tr><th scope="col">Feedback</th><th scope="col">What I did</th><th scope="col">Status</th></tr></thead><tbody><tr><th scope="row">Include Brick &amp; Bolt&rsquo;s value propositions in the banner copy</th><td data-l="What I did">The banner now carries a supporting body text on safe and secure money transactions, transparency at every step, assured quality control and zero delays.</td><td data-l="Status"><span class="bb-pill bb-pill--keep bb-pill--st">Resolved</span></td></tr><tr><th scope="row">Mention the referral scheme: &ldquo;How much money will I earn?&rdquo;</th><td data-l="What I did">Added a &ldquo;More Referrals, More Money!&rdquo; section with three reward tiers (0.5%, 0.75% and 1% of project value) and a note that rewards are estimates.</td><td data-l="Status"><span class="bb-pill bb-pill--keep bb-pill--st">Resolved</span></td></tr><tr><th scope="row">Header copy: personal or commercial?</th><td data-l="What I did">Personal. Per the data, 90% of referrals are residential.</td><td data-l="Status"><span class="bb-pill bb-pill--keep bb-pill--st">Resolved</span></td></tr><tr><th scope="row">&ldquo;Add more&rdquo; button in the form: keep or remove?</th><td data-l="What I did">Removed, based on previous records.</td><td data-l="Status"><span class="bb-pill bb-pill--keep bb-pill--st">Resolved</span></td></tr><tr><th scope="row">Banner image with interiors</th><td data-l="What I did">Updated. The hero now shows friends relaxing in a living room.</td><td data-l="Status"><span class="bb-pill bb-pill--keep bb-pill--st">Resolved</span></td></tr></tbody></table>
+        </div>
+        <div id="bb-explore">
+          <h3 class="bb-h3">Explorations</h3>
+          <div class="bb-xv" id="bb-xv">
+            <div class="bb-xv__tabs" role="tablist" aria-label="Design decisions"><button class="bb-xv__tab" role="tab" type="button" id="bb-xv-t0" aria-controls="bb-xv-p0" aria-selected="true" tabindex="0">Banner<span class="bb-xv__n">10</span></button><button class="bb-xv__tab" role="tab" type="button" id="bb-xv-t1" aria-controls="bb-xv-p1" aria-selected="false" tabindex="-1">Reward copy<span class="bb-xv__n">3</span></button><button class="bb-xv__tab" role="tab" type="button" id="bb-xv-t2" aria-controls="bb-xv-p2" aria-selected="false" tabindex="-1">Champions<span class="bb-xv__n">4</span></button><button class="bb-xv__tab" role="tab" type="button" id="bb-xv-t3" aria-controls="bb-xv-p3" aria-selected="false" tabindex="-1">Form<span class="bb-xv__n">5</span></button></div>
+            <div class="bb-xv__panel" role="tabpanel" id="bb-xv-p0" aria-labelledby="bb-xv-t0" data-v='[{&quot;src&quot;: &quot;assets/fb8c839bba7c74a48db30a88691771bd.webp&quot;, &quot;w&quot;: 1122, &quot;h&quot;: 503, &quot;cap&quot;: &quot;Round 1: stock illustration&quot;}, {&quot;src&quot;: &quot;assets/df3e5f8c527914c38d4bcbddf24df303.webp&quot;, &quot;w&quot;: 1123, &quot;h&quot;: 449, &quot;cap&quot;: &quot;Friends at dinner&quot;}, {&quot;src&quot;: &quot;assets/f282c503eb8904afd528651749f2204f.webp&quot;, &quot;w&quot;: 1200, &quot;h&quot;: 480, &quot;cap&quot;: &quot;Friends with a phone&quot;}, {&quot;src&quot;: &quot;assets/ba272774f32d6e9d63d757a24f01c651.webp&quot;, &quot;w&quot;: 1200, &quot;h&quot;: 480, &quot;cap&quot;: &quot;Father and son with a piggy bank&quot;}, {&quot;src&quot;: &quot;assets/d170c238d5cbdff5208abea4a6569501.webp&quot;, &quot;w&quot;: 1200, &quot;h&quot;: 480, &quot;cap&quot;: &quot;Friends on a balcony&quot;}, {&quot;src&quot;: &quot;assets/e752ce0f41ba0ca06710e384518c89f1.webp&quot;, &quot;w&quot;: 1200, &quot;h&quot;: 480, &quot;cap&quot;: &quot;Friends in a living room&quot;}, {&quot;src&quot;: &quot;assets/a523e5bce82a1fb86c6cbc2457ea9276.webp&quot;, &quot;w&quot;: 1125, &quot;h&quot;: 450, &quot;cap&quot;: &quot;A toast under the trees&quot;}, {&quot;src&quot;: &quot;assets/1da4f777a01b6e23da85506c5211aa4e.webp&quot;, &quot;w&quot;: 1328, &quot;h&quot;: 533, &quot;cap&quot;: &quot;A toast, used in Iteration 01&quot;}, {&quot;src&quot;: &quot;assets/38d2d1e95cde57e0212f6c1ed1b6f903.webp&quot;, &quot;w&quot;: 1356, &quot;h&quot;: 548, &quot;cap&quot;: &quot;Iteration 02: friends at home, new headline&quot;}, {&quot;src&quot;: &quot;assets/fa8b7397f10f922c8dc07008684ccc56.webp&quot;, &quot;w&quot;: 1124, &quot;h&quot;: 500, &quot;cap&quot;: &quot;Final: shorter value line under the headline&quot;}]'>
+            <div class="bb-xv__main">
+              <div class="bb-xv__stage">
+                <button type="button" class="bb-xv__zoom" aria-label="Enlarge this version"><img src="assets/fa8b7397f10f922c8dc07008684ccc56.webp" alt="Final: shorter value line under the headline" width="1124" height="500" decoding="async" class="bb-xv__img"></button>
+                <div class="bb-xv__nav"><button type="button" class="bb-xv__btn" data-step="-1" aria-label="Previous version">&larr;</button><button type="button" class="bb-xv__btn" data-step="1" aria-label="Next version">&rarr;</button></div>
+              </div>
+              <p class="bb-xv__cap"><span class="bb-xv__capt">Final: shorter value line under the headline</span><span class="bb-xv__count">10 of 10</span></p>
+              <ul class="bb-xv__film" aria-label="All versions"><li><button type="button" class="bb-xv__th" data-v="0" aria-label="Round 1: stock illustration" aria-current="false"><img src="assets/fb8c839bba7c74a48db30a88691771bd.webp" alt="" width="1122" height="503" loading="lazy" decoding="async"></button></li><li><button type="button" class="bb-xv__th" data-v="1" aria-label="Friends at dinner" aria-current="false"><img src="assets/df3e5f8c527914c38d4bcbddf24df303.webp" alt="" width="1123" height="449" loading="lazy" decoding="async"></button></li><li><button type="button" class="bb-xv__th" data-v="2" aria-label="Friends with a phone" aria-current="false"><img src="assets/f282c503eb8904afd528651749f2204f.webp" alt="" width="1200" height="480" loading="lazy" decoding="async"></button></li><li><button type="button" class="bb-xv__th" data-v="3" aria-label="Father and son with a piggy bank" aria-current="false"><img src="assets/ba272774f32d6e9d63d757a24f01c651.webp" alt="" width="1200" height="480" loading="lazy" decoding="async"></button></li><li><button type="button" class="bb-xv__th" data-v="4" aria-label="Friends on a balcony" aria-current="false"><img src="assets/d170c238d5cbdff5208abea4a6569501.webp" alt="" width="1200" height="480" loading="lazy" decoding="async"></button></li><li><button type="button" class="bb-xv__th" data-v="5" aria-label="Friends in a living room" aria-current="false"><img src="assets/e752ce0f41ba0ca06710e384518c89f1.webp" alt="" width="1200" height="480" loading="lazy" decoding="async"></button></li><li><button type="button" class="bb-xv__th" data-v="6" aria-label="A toast under the trees" aria-current="false"><img src="assets/a523e5bce82a1fb86c6cbc2457ea9276.webp" alt="" width="1125" height="450" loading="lazy" decoding="async"></button></li><li><button type="button" class="bb-xv__th" data-v="7" aria-label="A toast, used in Iteration 01" aria-current="false"><img src="assets/1da4f777a01b6e23da85506c5211aa4e.webp" alt="" width="1328" height="533" loading="lazy" decoding="async"></button></li><li><button type="button" class="bb-xv__th" data-v="8" aria-label="Iteration 02: friends at home, new headline" aria-current="false"><img src="assets/38d2d1e95cde57e0212f6c1ed1b6f903.webp" alt="" width="1356" height="548" loading="lazy" decoding="async"></button></li><li><button type="button" class="bb-xv__th" data-v="9" aria-label="Final: shorter value line under the headline" aria-current="true"><img src="assets/fa8b7397f10f922c8dc07008684ccc56.webp" alt="" width="1124" height="500" loading="lazy" decoding="async"><span class="bb-xv__fin">Final</span></button></li></ul>
+            </div>
+            <div class="bb-xv__side">
+              <h3 class="bb-xv__q">Which banner says “refer a friend”?</h3>
+              <p class="bb-xv__lbl">Feedback</p>
+              <blockquote class="bb-xv__fb">“Look for illustration variation (housewarming, grahpravesh). Banner image with interiors.”</blockquote>
+              <p class="bb-xv__lbl">What I changed</p>
+              <p class="bb-xv__did">I moved from a stock referral illustration to photos of friends, then to friends at home. The headline now leads with helping a friend build their dream home, since 90% of referrals are residential.</p>
+            </div>
+          </div>
+<div class="bb-xv__panel" role="tabpanel" id="bb-xv-p1" aria-labelledby="bb-xv-t1" hidden data-v='[{&quot;src&quot;: &quot;assets/32500c76367fedef42197d8798c37a33.webp&quot;, &quot;w&quot;: 1122, &quot;h&quot;: 370, &quot;cap&quot;: &quot;Round 1: “Get a cash reward when your friend starts a project with us!”&quot;}, {&quot;src&quot;: &quot;assets/61de0319173ea57a961a13d3bace113c.webp&quot;, &quot;w&quot;: 1236, &quot;h&quot;: 390, &quot;cap&quot;: &quot;Iteration 02: “Get real money—directly in your account—when your friend starts a project with us!”&quot;}, {&quot;src&quot;: &quot;assets/057527d167cf34faa31c1e0ca5811e3c.webp&quot;, &quot;w&quot;: 1124, &quot;h&quot;: 514, &quot;cap&quot;: &quot;Final: Refer, Relax, Rewards cards and reward tiers&quot;}]'>
+            <div class="bb-xv__main">
+              <div class="bb-xv__stage">
+                <button type="button" class="bb-xv__zoom" aria-label="Enlarge this version"><img src="assets/057527d167cf34faa31c1e0ca5811e3c.webp" alt="Final: Refer, Relax, Rewards cards and reward tiers" width="1124" height="514" loading="lazy" decoding="async" class="bb-xv__img"></button>
+                <div class="bb-xv__nav"><button type="button" class="bb-xv__btn" data-step="-1" aria-label="Previous version">&larr;</button><button type="button" class="bb-xv__btn" data-step="1" aria-label="Next version">&rarr;</button></div>
+              </div>
+              <p class="bb-xv__cap"><span class="bb-xv__capt">Final: Refer, Relax, Rewards cards and reward tiers</span><span class="bb-xv__count">3 of 3</span></p>
+              <ul class="bb-xv__film" aria-label="All versions"><li><button type="button" class="bb-xv__th" data-v="0" aria-label="Round 1: “Get a cash reward when your friend starts a project with us!”" aria-current="false"><img src="assets/32500c76367fedef42197d8798c37a33.webp" alt="" width="1122" height="370" loading="lazy" decoding="async"></button></li><li><button type="button" class="bb-xv__th" data-v="1" aria-label="Iteration 02: “Get real money—directly in your account—when your friend starts a project with us!”" aria-current="false"><img src="assets/61de0319173ea57a961a13d3bace113c.webp" alt="" width="1236" height="390" loading="lazy" decoding="async"></button></li><li><button type="button" class="bb-xv__th" data-v="2" aria-label="Final: Refer, Relax, Rewards cards and reward tiers" aria-current="true"><img src="assets/057527d167cf34faa31c1e0ca5811e3c.webp" alt="" width="1124" height="514" loading="lazy" decoding="async"><span class="bb-xv__fin">Final</span></button></li></ul>
+            </div>
+            <div class="bb-xv__side">
+              <h3 class="bb-xv__q">Cashback, or real money?</h3>
+              <p class="bb-xv__lbl">Feedback</p>
+              <blockquote class="bb-xv__fb">“Focus on the fact that the reward is real money rather than a coupon.”</blockquote>
+              <p class="bb-xv__lbl">What I changed</p>
+              <p class="bb-xv__did">I rewrote the last step around money paid into your account, after Marketing flagged that “cashback” undersells the reward. “Earn” became “Rewards”.</p>
+              <p class="bb-xv__did">I also renamed the steps so all three start with R: Refer, Relax, Rewards. The repeated sound gives the steps a catchy rhythm and makes them easier to remember.</p>
+            </div>
+          </div>
+<div class="bb-xv__panel" role="tabpanel" id="bb-xv-p2" aria-labelledby="bb-xv-t2" hidden data-v='[{&quot;src&quot;: &quot;assets/9c5a2baac4e70d18b6aba5baadb684b3.webp&quot;, &quot;w&quot;: 1122, &quot;h&quot;: 640, &quot;cap&quot;: &quot;Round 1: skyline podium&quot;}, {&quot;src&quot;: &quot;assets/8162e9cf7d2f9eadfd241a29801dd27f.webp&quot;, &quot;w&quot;: 1122, &quot;h&quot;: 525, &quot;cap&quot;: &quot;Photo podium&quot;}, {&quot;src&quot;: &quot;assets/d3147f69f9a90344f544871c8a6ee059.webp&quot;, &quot;w&quot;: 1240, &quot;h&quot;: 330, &quot;cap&quot;: &quot;Iteration 02: ribbon cards&quot;}, {&quot;src&quot;: &quot;assets/2b1bcdcf6dc96dec2d53cd5ca4f664fb.webp&quot;, &quot;w&quot;: 1124, &quot;h&quot;: 270, &quot;cap&quot;: &quot;Final: wider cards, photo beside the name&quot;}]'>
+            <div class="bb-xv__main">
+              <div class="bb-xv__stage">
+                <button type="button" class="bb-xv__zoom" aria-label="Enlarge this version"><img src="assets/2b1bcdcf6dc96dec2d53cd5ca4f664fb.webp" alt="Final: wider cards, photo beside the name" width="1124" height="270" loading="lazy" decoding="async" class="bb-xv__img"></button>
+                <div class="bb-xv__nav"><button type="button" class="bb-xv__btn" data-step="-1" aria-label="Previous version">&larr;</button><button type="button" class="bb-xv__btn" data-step="1" aria-label="Next version">&rarr;</button></div>
+              </div>
+              <p class="bb-xv__cap"><span class="bb-xv__capt">Final: wider cards, photo beside the name</span><span class="bb-xv__count">4 of 4</span></p>
+              <ul class="bb-xv__film" aria-label="All versions"><li><button type="button" class="bb-xv__th" data-v="0" aria-label="Round 1: skyline podium" aria-current="false"><img src="assets/9c5a2baac4e70d18b6aba5baadb684b3.webp" alt="" width="1122" height="640" loading="lazy" decoding="async"></button></li><li><button type="button" class="bb-xv__th" data-v="1" aria-label="Photo podium" aria-current="false"><img src="assets/8162e9cf7d2f9eadfd241a29801dd27f.webp" alt="" width="1122" height="525" loading="lazy" decoding="async"></button></li><li><button type="button" class="bb-xv__th" data-v="2" aria-label="Iteration 02: ribbon cards" aria-current="false"><img src="assets/d3147f69f9a90344f544871c8a6ee059.webp" alt="" width="1240" height="330" loading="lazy" decoding="async"></button></li><li><button type="button" class="bb-xv__th" data-v="3" aria-label="Final: wider cards, photo beside the name" aria-current="true"><img src="assets/2b1bcdcf6dc96dec2d53cd5ca4f664fb.webp" alt="" width="1124" height="270" loading="lazy" decoding="async"><span class="bb-xv__fin">Final</span></button></li></ul>
+            </div>
+            <div class="bb-xv__side">
+              <h3 class="bb-xv__q">How do we celebrate top referrers?</h3>
+              <p class="bb-xv__lbl">Feedback</p>
+              <blockquote class="bb-xv__fb">“Try variation in Champions layout. Current looks like ketchup bottles.”</blockquote>
+              <p class="bb-xv__lbl">What I changed</p>
+              <p class="bb-xv__did">I dropped the skyline, tried a photo podium, then settled on flat cards with ribbon badges, one tint per rank. I also chose them to cut the page length: the flat cards take far less height than the podiums, so there is less to scroll.</p>
+            </div>
+          </div>
+<div class="bb-xv__panel" role="tabpanel" id="bb-xv-p3" aria-labelledby="bb-xv-t3" hidden data-v='[{&quot;src&quot;: &quot;assets/57b9dd6161113534ab52bf35c61d8b8c.webp&quot;, &quot;w&quot;: 1122, &quot;h&quot;: 762, &quot;cap&quot;: &quot;Round 1: two-column card&quot;}, {&quot;src&quot;: &quot;assets/e85e0a74d4d6fd5b7aacef64df630f8a.webp&quot;, &quot;w&quot;: 1125, &quot;h&quot;: 711, &quot;cap&quot;: &quot;Image beside the form&quot;}, {&quot;src&quot;: &quot;assets/78b4999a118e900426beddaa3ea53f14.webp&quot;, &quot;w&quot;: 1130, &quot;h&quot;: 840, &quot;cap&quot;: &quot;Iteration 01: numbered steps, your details first&quot;}, {&quot;src&quot;: &quot;assets/05c7be86ba9f539f7bc22668021a6349.webp&quot;, &quot;w&quot;: 1160, &quot;h&quot;: 730, &quot;cap&quot;: &quot;Iteration 02: reference first, steps fold away&quot;}, {&quot;src&quot;: &quot;assets/ef8adddfbbac4c2ae432a7ac9b3dc4e5.webp&quot;, &quot;w&quot;: 1124, &quot;h&quot;: 652, &quot;cap&quot;: &quot;Final: friend’s details first, two numbered steps&quot;}]'>
+            <div class="bb-xv__main">
+              <div class="bb-xv__stage">
+                <button type="button" class="bb-xv__zoom" aria-label="Enlarge this version"><img src="assets/ef8adddfbbac4c2ae432a7ac9b3dc4e5.webp" alt="Final: friend’s details first, two numbered steps" width="1124" height="652" loading="lazy" decoding="async" class="bb-xv__img"></button>
+                <div class="bb-xv__nav"><button type="button" class="bb-xv__btn" data-step="-1" aria-label="Previous version">&larr;</button><button type="button" class="bb-xv__btn" data-step="1" aria-label="Next version">&rarr;</button></div>
+              </div>
+              <p class="bb-xv__cap"><span class="bb-xv__capt">Final: friend’s details first, two numbered steps</span><span class="bb-xv__count">5 of 5</span></p>
+              <ul class="bb-xv__film" aria-label="All versions"><li><button type="button" class="bb-xv__th" data-v="0" aria-label="Round 1: two-column card" aria-current="false"><img src="assets/57b9dd6161113534ab52bf35c61d8b8c.webp" alt="" width="1122" height="762" loading="lazy" decoding="async"></button></li><li><button type="button" class="bb-xv__th" data-v="1" aria-label="Image beside the form" aria-current="false"><img src="assets/e85e0a74d4d6fd5b7aacef64df630f8a.webp" alt="" width="1125" height="711" loading="lazy" decoding="async"></button></li><li><button type="button" class="bb-xv__th" data-v="2" aria-label="Iteration 01: numbered steps, your details first" aria-current="false"><img src="assets/78b4999a118e900426beddaa3ea53f14.webp" alt="" width="1130" height="840" loading="lazy" decoding="async"></button></li><li><button type="button" class="bb-xv__th" data-v="3" aria-label="Iteration 02: reference first, steps fold away" aria-current="false"><img src="assets/05c7be86ba9f539f7bc22668021a6349.webp" alt="" width="1160" height="730" loading="lazy" decoding="async"></button></li><li><button type="button" class="bb-xv__th" data-v="4" aria-label="Final: friend’s details first, two numbered steps" aria-current="true"><img src="assets/ef8adddfbbac4c2ae432a7ac9b3dc4e5.webp" alt="" width="1124" height="652" loading="lazy" decoding="async"><span class="bb-xv__fin">Final</span></button></li></ul>
+            </div>
+            <div class="bb-xv__side">
+              <h3 class="bb-xv__q">How should the form be laid out?</h3>
+              <p class="bb-xv__lbl">Feedback</p>
+              <blockquote class="bb-xv__fb">“Try reverse order of the entries. Try progressive disclosure. Try Image + Form, T&amp;C + Form side by side, two-step form.”</blockquote>
+              <p class="bb-xv__lbl">What I changed</p>
+              <p class="bb-xv__did">I kept the image beside the form, split it into two numbered steps that fold once filled, put the reference first and removed “Add more” based on previous records.</p>
+            </div>
+          </div>
 
-    <section class="bb-sec" id="bb-feedback" aria-labelledby="bb-feedback-t">
-      <div class="bb-wrap">
-        <h3 class="bb-h3" id="bb-feedback-t">Feedback</h3>
-        <table class="bb-t bb-t--fb"><thead><tr><th scope="col">Feedback</th><th scope="col">What I did</th><th scope="col">Status</th></tr></thead><tbody><tr><th scope="row">Include Brick &amp; Bolt&rsquo;s value propositions in the banner copy</th><td data-l="What I did">The banner now carries a supporting body text on safe and secure money transactions, transparency at every step, assured quality control and zero delays.</td><td data-l="Status"><span class="bb-pill bb-pill--keep bb-pill--st">Resolved</span></td></tr><tr><th scope="row">Mention the referral scheme: &ldquo;How much money will I earn?&rdquo;</th><td data-l="What I did">Added a &ldquo;More Referrals, More Money!&rdquo; section with three reward tiers (0.5%, 0.75% and 1% of project value) and a note that rewards are estimates.</td><td data-l="Status"><span class="bb-pill bb-pill--keep bb-pill--st">Resolved</span></td></tr><tr><th scope="row">Header copy: personal or commercial?</th><td data-l="What I did">Personal. Per the data, 90% of referrals are residential.</td><td data-l="Status"><span class="bb-pill bb-pill--keep bb-pill--st">Resolved</span></td></tr><tr><th scope="row">&ldquo;Add more&rdquo; button in the form: keep or remove?</th><td data-l="What I did">Removed, based on previous records.</td><td data-l="Status"><span class="bb-pill bb-pill--keep bb-pill--st">Resolved</span></td></tr><tr><th scope="row">Banner image with interiors</th><td data-l="What I did">Updated. The hero now shows friends relaxing in a living room.</td><td data-l="Status"><span class="bb-pill bb-pill--keep bb-pill--st">Resolved</span></td></tr></tbody></table>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -4300,18 +4534,25 @@ render();
               <div class="bb-lap__lid">
                 <span class="bb-lap__cam" aria-hidden="true"></span>
                 <div class="bb-lap__view">
-                  <div class="bb-lap__screen" tabindex="0" role="region" aria-label="Final design of the referral page. Scroll to see the whole page."><img src="assets/c34427fe543239b4b3431f7ad809b587.jpg" alt="Final design of the referral page: a banner reading &ldquo;Help a Friend build their Dream Home &amp; Earn upto &#8377;1,00,000&rdquo;, the three easy steps, reward tiers, champions, the referral form, an app download banner, FAQs and a closing call to action." width="1356" height="4096" loading="lazy" decoding="async"></div>
+                  <div class="bb-lap__screen" tabindex="0" role="region" aria-label="Final design of the referral page. Scroll to see the whole page."><img src="assets/a4aaa9983e0f12aaf9202a9b57c520cd.webp" alt="Final desktop design of the referral page: a living-room banner reading &ldquo;Help a Friend build their Dream Home &amp; Earn upto &#8377;1,00,000&rdquo;, the three steps, reward tiers, the two-step form, champions, testimonials, the app banner, FAQs and a closing call to action." width="1124" height="3887" loading="lazy" decoding="async"></div>
                   <span class="bb-lap__glare" aria-hidden="true"></span>
                   <span class="bb-lap__chip" aria-hidden="true">Scroll to explore <i></i></span>
                 </div>
               </div>
               <div class="bb-lap__base" aria-hidden="true"></div>
+            <p class="bb-ph__lbl">Desktop</p>
             </div>
+          <div class="bb-ph" aria-label="Final mobile design">
+            <div class="bb-ph__body"><span class="bb-ph__notch" aria-hidden="true"></span>
+              <div class="bb-ph__screen" tabindex="0" role="region" aria-label="Final mobile design of the referral page. Scroll to see the whole page."><img src="assets/8e0b6ec93aec004d766f69e22faf6f88.webp" alt="Final mobile design of the referral page: the same sections stacked in one column, ending with a bottom navigation bar." width="303" height="3764" loading="lazy" decoding="async"></div>
+            </div>
+            <p class="bb-ph__lbl">Mobile</p>
           </div>
-          <figcaption class="bb-hint bb-lap__cap">Scroll inside the screen to browse the whole page.</figcaption>
+          </div>
+          <figcaption class="bb-hint bb-lap__cap">Final designs for desktop and mobile. Scroll inside each screen to browse the whole page.</figcaption>
         </figure>
         <div>
-          <h3 class="bb-h3">What the page was built to move?</h3>
+          <h3 class="bb-h3">The outcome</h3>
           <div class="bb-out"><b>$1.52M</b><p>Annual GMV generated by the programme, with rewards of up to $1,000.</p></div>
         </div>
       </div>
@@ -4337,7 +4578,7 @@ render();
     <div class="wb-hero__inner">
       <h1 class="wb-hero__title">Word-by-word:<br>Bridging the digital language&nbsp;divide.</h1>
       <p class="wb-hero__lead">The dominance of major languages in the digital world poses a challenge for the visibility and use of endangered languages and cultural needs. If AI platforms and applications prioritize widely spoken languages, it could further marginalize smaller linguistic communities.</p>
-      <dl class="wb-meta"><dt>Team</dt><dd>Avni J (Self-initiated)</dd><dt>Academic Guide</dt><dd>Prof. Usha Yadav</dd><dt>Industry Guide</dt><dd>Spandhana S, Shreya J, (Research &amp; Strategy Team, TEL)</dd><dt>Duration</dt><dd>16 weeks, January&ndash;April 2024</dd></dl>
+      <dl class="wb-meta"><dt>Team</dt><dd>Avni J (Self-initiated)</dd><dt>Academic Guide</dt><dd>Prof. Usha Yadav</dd><dt>Industry Guide</dt><dd>Spandhana S, Shreya J, (Research &amp; Strategy Team, TEL)</dd><dt>Duration</dt><dd>16 weeks, January&ndash;April 2024 (Revised, 2026)</dd></dl>
     </div>
   </header>
 
@@ -4475,11 +4716,102 @@ render();
     <section id="wb-design" aria-labelledby="wb-de-t">
       <div class="wb-band wb-band--pink"><div class="wb-band__card"><div class="wb-band__in">
         <h2 class="wb-mono-h" id="wb-de-t">Design</h2>
-        <p class="wb-p" style="max-width:none">To find directions for solutions from the insights gathered through research and performing competitive benchmarking.</p>
+        <p class="wb-p" style="max-width:none">To turn the service into a brand and an app where contributing to AI feels like belonging to a community.</p>
         <table class="wb-t wb-t--stack wb-t--phase"><thead><tr><th scope="col">Phases</th><th scope="col">Objective</th><th scope="col">Design Tools</th></tr></thead><tbody><tr><td>Wireframing</td><td data-l="Objective">To plan &amp; map the task flows for different objectives in the app.</td><td data-l="Design Tools">Pen &amp; paper wireframing</td></tr><tr><td>Visual Identity</td><td data-l="Objective">To highlight the brand identity and provide a seamless experience in the application.</td><td data-l="Design Tools">Maslow&rsquo;s Hierarchy of Needs, Brainstorming, Branding and Style guide</td></tr><tr><td>Prototyping</td><td data-l="Objective">To demonstrate the final outcome through an interactive prototype.</td><td data-l="Design Tools">Figma Design</td></tr></tbody></table>
       </div></div></div>
       <div class="wb-wrap">
-        <div style="margin-top:56px"><p class="wb-todo">Wireframes, visual identity and prototype &mdash; to be added.</p></div>
+        <style>
+/* Word-by-word · Design: the Chowk redesign. The case-study wrapper keeps the page's own type; the app's brand lives inside the plates and screens. */
+.wbd { --g: #a8322a; --g-s: #f6ddd6; --h: #f2b33d; --d: #2f6b4f; }
+/* sub-sections keep the page's 56px+ rhythm */
+.wbd > * + * { margin-top: 112px; }
+/* More air between sub-sections in every case study */
+.eco-wrap > * + *, .kl-wrap > * + *, .wb-wrap > * + *, .bb-wrap > * + *, #view-klock .kl-wrap > * + * { margin-top: 96px; }
+@media (max-width: 767px) {
+  .eco-wrap > * + *, .kl-wrap > * + *, .wb-wrap > * + *, .bb-wrap > * + *, #view-klock .kl-wrap > * + * { margin-top: 72px; }
+  .wbd > * + * { margin-top: 80px; }
+}
+.wbd-lead { font-size: 18px; line-height: 30px; max-width: 760px; }
+.wbd-t td:first-child { font-weight: 600; }
+.wbd-t th:nth-child(3), .wbd-t td:nth-child(3) { width: 30%; }
+.wbd-t td:nth-child(3) { font-size: 14px; line-height: 22px; opacity: 0.8; }
+.wbd-concept { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 48px; align-items: start; }
+.wbd-quote { font-family: var(--w-hand); font-size: 30px; line-height: 34px; color: var(--g); }
+.wbd-plate { border-radius: 20px; overflow: hidden; box-shadow: 0 1px 0 var(--w-line), 0 18px 40px -28px rgba(86, 23, 18, 0.45); }
+.wbd-plate img { display: block; width: 100%; height: auto; }
+.wbd-plate + .wbd-plate { margin-top: 28px !important; }
+.wbd-flow + .wbd-flow { margin-top: 72px !important; }
+.wbd-flow__h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; }
+.wbd-flow__h p { font-size: 15px; line-height: 24px; opacity: 0.8; }
+.wbd-row { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 28px; margin-top: 28px; }
+.wbd-row--4 { --n: 4; gap: 22px; }
+.wbd-scr { display: flex; flex-direction: column; gap: 18px; }
+.wbd-ph { width: 100%; max-width: 272px; margin-inline: auto; padding: 8px; border-radius: 44px; background: linear-gradient(145deg, #2a2a2e, #0e0e10); box-shadow: inset 0 0 0 1px #4a4a50, 0 24px 40px -24px rgba(40, 20, 15, 0.55); }
+.wbd-ph img { display: block; width: 100%; height: auto; aspect-ratio: 390 / 844; border-radius: 36px; background: #fbf6ec; }
+.wbd-scr h4 { font-size: 16px; line-height: 24px; font-weight: 600; }
+.wbd-scr h4 span { font-family: var(--w-mono); font-size: 12px; font-weight: 400; letter-spacing: 0.08em; color: var(--g); margin-right: 8px; }
+.wbd-scr p { font-size: 14px; line-height: 22px; margin-top: 6px; }
+.wbd-sys { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.wbd-sys > div { border-top: 2px solid var(--g); padding-top: 14px; }
+.wbd-sys h4 { font-size: 16px; line-height: 24px; font-weight: 600; }
+.wbd-sys p { font-size: 14px; line-height: 22px; margin-top: 6px; }
+.wbd-fn { font-size: 13px; line-height: 20px; opacity: 0.7; max-width: 760px; }
+@media (max-width: 1000px) {
+  .wbd-row, .wbd-row--4 { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 20px; padding-bottom: 12px; margin-inline: calc(-1 * max(var(--gutter), env(safe-area-inset-left, 0px))); padding-inline: max(var(--gutter), env(safe-area-inset-left, 0px)); scroll-padding-inline: max(var(--gutter), env(safe-area-inset-left, 0px)); }
+  .wbd-scr { flex: 0 0 236px; scroll-snap-align: start; }
+  .wbd-flow .wb-hint { display: block; }
+  .wbd-concept, .wbd-sys { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+}
+</style>
+<div class="wbd">
+    <div style="margin-top:56px">
+    <h3 class="wb-h3"><span class="wb-num">01</span>Visual identity</h3>
+        <figure class="wbd-plate" style="margin-top:40px;box-shadow:none;border-radius:0;overflow:visible"><img src="wbw/brand-logo.webp" alt="The Chowk logo: a geru-red rounded square with a dotted inner border, four white paths meeting at a ring with a turmeric dot, and four turmeric dots at the corners. Shown with the wordmark chowk and चौक, with the line Your language’s town square, on a geru-red card." width="1200" height="360" loading="lazy" decoding="async"></figure>
+    <h4 class="wb-sub" style="margin-top:56px;max-width:620px">Every language gets an identity drawn from its own craft.</h4>
+    <figure class="wbd-plate" style="margin-top:28px;box-shadow:none;border-radius:0;overflow:visible"><img src="wbw/brand-architecture.webp" alt="One product, many crafts. Two community skins of Chowk, Kumaoni on a geru card and Maithili on a neel card, each with its mark and home screen: the Kumaon hills for Kumaoni, and a Madhubani-style Darbhanga landscape of a thatched mud hut, mango trees, paddy fields and a pond with lotus and fish for Maithili. Both share the same layout, icons and type." width="1200" height="608" loading="lazy" decoding="async"></figure>
+    <figure class="wbd-plate" style="box-shadow:none;border-radius:0;overflow:visible"><img src="wbw/brand-community.webp" alt="Community motifs and colours, side by side. Kumaoni, Aipan: Geru #A8322A, Haldi #F2B33D, Deodar #2F6B4F, Biswar #FBF6EC; motifs phool for game cards, vasudhara for dividers, chowki for the mark and progress rings; home landscape of the Kumaon hills. Maithili, Madhubani: Sindoor #B5252B, Gainda #F5A623, Neel #2B3A8C, Pataa #3F7D3A; motifs machhli (fish) for game cards, surya (sun) for weather and rewards, border bands for dividers; home landscape of a Darbhanga village." width="1200" height="750" loading="lazy" decoding="async"></figure>
+    <figure class="wbd-plate" style="box-shadow:none;border-radius:0;overflow:visible"><img src="wbw/brand-motifs.webp" alt="The typefaces, Baloo 2 for display and Mukta for interface, both in Latin and Devanagari; then a 16-icon set on a 24px grid with 1.75px strokes, and core components: button, chips, game cards and the dataset counter." width="1200" height="480" loading="lazy" decoding="async"></figure>
+  </div>
+
+  <div>
+    <h3 class="wb-h3"><span class="wb-num">02</span>The app</h3>
+
+    <div class="wbd-flow" style="margin-top:44px">
+      <div class="wbd-flow__h"><p class="wb-toc__k">Arriving</p></div>
+      <div class="wbd-row">
+        <div class="wbd-scr"><div class="wbd-ph"><img src="wbw/splash.webp" alt="Splash screen in geru red with vasudhara lines, the Chowk mark, the wordmark chowk चौक and the line Your language’s town square." width="780" height="1688" loading="lazy" decoding="async"></div><div><h4><span>01</span>Splash</h4><p>The brand arrives at first launch, before a word is read.</p></div></div>
+        <div class="wbd-scr"><div class="wbd-ph"><img src="wbw/story.webp" alt="Onboarding story screen in warm dawn colours: an illustrated chowk with a big tree on a round chabutara, string lights, shop houses and people, under the line Every town has a chowk." width="780" height="1688" loading="lazy" decoding="async"></div><div><h4><span>02</span>Every town has a chowk</h4><p>Before any form, a memory: the square where news travels and everyone knows your name.</p></div></div>
+        <div class="wbd-scr"><div class="wbd-ph"><img src="wbw/city.webp" alt="City step: the question Where is your chowk? with a search field reading Hald and Haldwani suggested first, plus a Use where I am now link." width="780" height="1688" loading="lazy" decoding="async"></div><div><h4><span>03</span>Your chowk</h4><p>City comes first. It can differ from where you live now, so people who moved away keep their roots.</p></div></div>
+        <div class="wbd-scr"><div class="wbd-ph"><img src="wbw/language.webp" alt="Language step: In Haldwani’s chowk, people speak, then कुमाऊँनी in large geru-red letters over a faint Aipan flower, and the question Is this the language you grew up hearing at home? with Yes, that’s mine and I speak another language." width="780" height="1688" loading="lazy" decoding="async"></div><div><h4><span>04</span>Your language</h4><p>The town suggests the language, so it&rsquo;s one confident tap rather than a grid of choices.</p></div></div>
+        <div class="wbd-scr"><div class="wbd-ph"><img src="wbw/mission.webp" alt="Mission screen on dark ink: a field of dots with a turmeric thread weaving through lit ones, the headline Kumaoni is fading. Your words can keep it alive., a line about UNESCO’s unsafe status, and a Join the mission button." width="780" height="1688" loading="lazy" decoding="async"></div><div><h4><span>05</span>The mission</h4><p>Why it matters, in one breath: the language is fading and your words keep it alive. Then an invitation to join your neighbours.</p></div></div>
+        <div class="wbd-scr"><div class="wbd-ph"><img src="wbw/consent.webp" alt="Consent screen titled Your words, your say: a three-step diagram from caption to peer check to open dataset, and three toggles for text answers, voice recordings and the contributors’ wall." width="780" height="1688" loading="lazy" decoding="async"></div><div><h4><span>06</span>Your words, your say</h4><p>The data journey drawn in three steps, with voice off by default and every choice reversible. It ends on &ldquo;I&rsquo;m in, let&rsquo;s begin&rdquo;.</p></div></div>
+      </div>
+      <p class="wb-hint">Scroll sideways to see all screens.</p>
+    </div>
+
+    <div class="wbd-flow">
+      <div class="wbd-flow__h"><p class="wb-toc__k">Gamification</p></div>
+      <div class="wbd-row wbd-row--4">
+        <div class="wbd-scr"><div class="wbd-ph"><img src="wbw/home.webp" alt="Chowk home: an illustrated Kumaon hills header with the greeting पैलाग, Avni and Haldwani’s weather, a stats card with a 3 of 5 goal ring, 12-day streak and 367 points, four game tiles, and a dataset counter." width="780" height="1688" loading="lazy" decoding="async"></div><div><h4><span>07</span>Chowk</h4><p>Hometown weather and time stay from the original. The four games get colour, points and one clear goal.</p></div></div>
+        <div class="wbd-scr"><div class="wbd-ph"><img src="wbw/caption.webp" alt="Caption game: a snowy Munsiyari illustration, a Kumaoni caption being typed, word suggestions from the community list, a microphone button and a Submit caption button." width="780" height="1688" loading="lazy" decoding="async"></div><div><h4><span>08</span>Caption</h4><p>Voice input sits beside the keyboard for novices. Word chips come from the community word list.</p></div></div>
+        <div class="wbd-scr"><div class="wbd-ph"><img src="wbw/review.webp" alt="What’s wrong game: a rainy hills picture with the caption घाम लागि रौ, the sun is out. Doesn’t fit is selected and a sheet offers reasons such as wrong weather." width="780" height="1688" loading="lazy" decoding="async"></div><div><h4><span>09</span>What&rsquo;s wrong?</h4><p>Peer review turns raw answers into trusted data. Feedback stays anonymous and kind.</p></div></div>
+        <div class="wbd-scr"><div class="wbd-ph"><img src="wbw/reward.webp" alt="Reward screen: an Aipan burst with a check, शाबाश, Avni!, +50 points, 92% accuracy, a 13-day streak, and a tracker showing the captions at peer check, 1 of 3." width="780" height="1688" loading="lazy" decoding="async"></div><div><h4><span>10</span>Shabaash</h4><p>The reward shows the points and where the work goes next: submitted, peer-checked, in the dataset.</p></div></div>
+      </div>
+      <p class="wb-hint">Scroll sideways to see all screens.</p>
+    </div>
+
+    <div class="wbd-flow">
+      <div class="wbd-flow__h"><p class="wb-toc__k">Belonging</p><p>The reason to come back, with small ways to contribute.</p></div>
+      <div class="wbd-row">
+        <div class="wbd-scr"><div class="wbd-ph"><img src="wbw/chabutara.webp" alt="Chabutara feed for Haldwani with filter chips, a Kumaoni city update about a power cut with a See in English link, and a new-business post for a bal mithai shop with a prompt to describe the photo in Kumaoni for 5 points." width="780" height="1688" loading="lazy" decoding="async"></div><div><h4><span>11</span>Chabutara</h4><p>Activity tags from the original (City update, New business) become filters. Every photo can become a caption task.</p></div></div>
+        <div class="wbd-scr"><div class="wbd-ph"><img src="wbw/manch.webp" alt="Manch video feed: an illustrated jhoda dance at dusk with Kumaoni subtitles and an English translation, the creator Pahadi Sur, and a Check subtitles button beside like, comment and share." width="780" height="1688" loading="lazy" decoding="async"></div><div><h4><span>12</span>Manch</h4><p>Bilingual subtitles on every video, and a <em>Check subtitles</em> action that turns watching into a parallel corpus.</p></div></div>
+        <div class="wbd-scr"><div class="wbd-ph"><img src="wbw/safar.webp" alt="Safar profile: Avni J at Verifier level, 83% to Guru, rank 7 in Kumaon, 367 points with ₹120 earned, accuracy bars for four games, a top-10 card inviting her to teach Kumaoni, and a link to manage her data." width="780" height="1688" loading="lazy" decoding="async"></div><div><h4><span>13</span>Safar</h4><p>Profile becomes a journey. Earnings, rank and the Guru unlock to teach and earn sit in one place, next to your data controls.</p></div></div>
+      </div>
+      <p class="wb-hint">Scroll sideways to see all screens.</p>
+    </div>
+  </div>
+
+</div>
       </div>
     </section>
   </main>
@@ -6052,4 +6384,120 @@ function start(){if(t||rm||!vis)return;t=setTimeout(function first(){flip();t=se
 function stop(){clearTimeout(t);clearInterval(t);t=null}
 b.addEventListener("click",function(){stop();flip();setTimeout(start,4000)});
 if("IntersectionObserver"in window){new IntersectionObserver(function(e){vis=e[0].isIntersecting;vis?start():stop()},{threshold:.5}).observe(b)}else{vis=true;start()}})})();</script>
+<script>
+  /* Brick & Bolt: explorations viewer (tabs + versions) and audit hotspots */
+  (function () {
+    var root = document.getElementById("bb-xv");
+    var lb = document.getElementById("bb-lb");
+    var lbImg = document.getElementById("bb-lb-img");
+    var lbCap = document.getElementById("bb-lb-cap");
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function openLb(src, cap) {
+      if (!lb) return;
+      lbImg.src = src; lbImg.alt = cap; lbCap.textContent = cap;
+      if (typeof lb.showModal === "function") { try { lb.showModal(); } catch (e) { lb.setAttribute("open", ""); } }
+      else lb.setAttribute("open", "");
+    }
+    if (lb) lb.addEventListener("click", function (e) { if (e.target === lb) lb.close(); });
+
+    if (root) {
+      var tabs = Array.prototype.slice.call(root.querySelectorAll(".bb-xv__tab"));
+      var panels = Array.prototype.slice.call(root.querySelectorAll(".bb-xv__panel"));
+      var state = panels.map(function (p) {
+        var v = []; try { v = JSON.parse(p.getAttribute("data-v")); } catch (e) {}
+        return { v: v, i: v.length - 1 };
+      });
+
+      function show(pi, vi) {
+        var p = panels[pi], st = state[pi];
+        if (!st.v.length) return;
+        st.i = (vi + st.v.length) % st.v.length;
+        var cur = st.v[st.i];
+        var img = p.querySelector(".bb-xv__img");
+        img.src = cur.src; img.alt = cur.cap; img.width = cur.w; img.height = cur.h;
+        p.querySelector(".bb-xv__capt").textContent = cur.cap;
+        p.querySelector(".bb-xv__count").textContent = (st.i + 1) + " of " + st.v.length;
+        var ths = p.querySelectorAll(".bb-xv__th");
+        Array.prototype.forEach.call(ths, function (t, n) { t.setAttribute("aria-current", n === st.i ? "true" : "false"); });
+        var film = p.querySelector(".bb-xv__film"), th = ths[st.i];
+        if (film && th) {
+          var li = th.parentNode;
+          film.scrollTo({ left: li.offsetLeft - film.offsetLeft - (film.clientWidth - li.offsetWidth) / 2, behavior: reduce ? "auto" : "smooth" });
+        }
+      }
+      function selectTab(ti, focus) {
+        tabs.forEach(function (t, n) {
+          var on = n === ti;
+          t.setAttribute("aria-selected", on ? "true" : "false");
+          t.tabIndex = on ? 0 : -1;
+          panels[n].hidden = !on;
+        });
+        if (focus) tabs[ti].focus();
+        show(ti, state[ti].i);
+      }
+      tabs.forEach(function (t, n) {
+        t.addEventListener("click", function () { selectTab(n, false); });
+        t.addEventListener("keydown", function (e) {
+          var k = e.key, d = k === "ArrowRight" ? 1 : k === "ArrowLeft" ? -1 : 0;
+          if (k === "Home") { e.preventDefault(); selectTab(0, true); }
+          else if (k === "End") { e.preventDefault(); selectTab(tabs.length - 1, true); }
+          else if (d) { e.preventDefault(); selectTab((n + d + tabs.length) % tabs.length, true); }
+        });
+      });
+      panels.forEach(function (p, pi) {
+        p.addEventListener("click", function (e) {
+          var th = e.target.closest(".bb-xv__th");
+          if (th) { show(pi, +th.getAttribute("data-v")); return; }
+          var b = e.target.closest(".bb-xv__btn");
+          if (b) { show(pi, state[pi].i + (+b.getAttribute("data-step"))); return; }
+          if (e.target.closest(".bb-xv__zoom")) { var c = state[pi].v[state[pi].i]; openLb(c.src, c.cap); }
+        });
+        p.addEventListener("keydown", function (e) {
+          if (e.target.closest(".bb-xv__tab")) return;
+          if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); show(pi, state[pi].i + (e.key === "ArrowRight" ? 1 : -1)); }
+        });
+      });
+    }
+
+    var hs = document.getElementById("bb-hs");
+    if (hs) {
+      var pins = Array.prototype.slice.call(hs.querySelectorAll(".bb-pin"));
+      var cards = Array.prototype.slice.call(hs.querySelectorAll(".bb-hs__card"));
+      var view = hs.querySelector(".bb-hs__view");
+      var panel = hs.querySelector(".bb-hs__panel");
+      var num = hs.querySelector(".bb-hs__n");
+      var cur = 0;
+      function pick(i, scrollPage, fromPin) {
+        cur = (i + pins.length) % pins.length;
+        pins.forEach(function (p, n) { p.setAttribute("aria-pressed", n === cur ? "true" : "false"); });
+        cards.forEach(function (c, n) { c.hidden = n !== cur; });
+        num.textContent = (cur + 1) + " / " + pins.length;
+        if (scrollPage) {
+          var p = pins[cur];
+          view.scrollTo({ top: Math.max(0, p.offsetTop - view.clientHeight / 2), behavior: reduce ? "auto" : "smooth" });
+        }
+        if (fromPin && panel.getBoundingClientRect().top < 96) panel.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" });
+      }
+      pins.forEach(function (p, n) { p.addEventListener("click", function () { pick(n, false, true); }); });
+      hs.querySelectorAll(".bb-hs__ctl .bb-xv__btn").forEach(function (b) {
+        b.addEventListener("click", function () { pick(cur + (+b.getAttribute("data-step")), true, false); });
+      });
+    }
+  })();
+
+</script>
+<script>
+  /* Trend Recommendations mosaic: tap a tile to show its reasoning */
+  (function () {
+    var D = document.getElementById("bb-tD");
+    if (!D) return;
+    D.addEventListener("click", function (e) {
+      var f = e.target.closest(".bb-tD__f"); if (!f) return;
+      var on = f.classList.contains("is-on");
+      D.querySelectorAll(".bb-tD__f").forEach(function (x) { x.classList.remove("is-on"); });
+      if (!on) f.classList.add("is-on");
+    });
+  })();
+</script>
 </body></html>
