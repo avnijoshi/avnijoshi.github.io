@@ -876,6 +876,10 @@
   .eco-expert--c3r4 { grid-column: 3; grid-row: 4; padding-right: 0; margin-left: -22px; }
 
   .eco-findings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: start; }
+  .eco-site { display: flex; flex-direction: column; gap: 24px; margin-bottom: 40px; }
+  .eco-site__map { display: block; width: 100%; height: auto; }
+  .eco-site__photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .eco-site__photos img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px; }
   .eco-find { display: flex; flex-direction: column; gap: 14px; padding: 14px 12px 12px; border: 1px solid var(--bd); border-radius: 12px; }
   .eco-find p { font-size: 18px; line-height: 30px; }
   .eco-find--bad { --bd: var(--e-pink-line); --pill: var(--e-pink); --pill-ink: var(--text); }
@@ -1062,7 +1066,7 @@
     .eco-h2 { font-size: 28px; line-height: 36px; }
     .eco-wrap > .eco-h2 + * { margin-top: 48px; }
     .eco-wrap > * + * { margin-top: 48px; }
-    .eco-present, .eco-acts, .eco-findings, .eco-kf { grid-template-columns: minmax(0, 1fr); }
+    .eco-present, .eco-acts, .eco-findings, .eco-kf, .eco-site__photos { grid-template-columns: minmax(0, 1fr); }
     .eco-card--growth, .eco-card--trends, .eco-card--footprint, .eco-card--asia { grid-column: 1; grid-row: auto; }
     .eco-trends { display: flex; }
     .eco-gridbg { padding-bottom: 56px; }
@@ -5090,6 +5094,14 @@ render();
         </div>
 
         <h3 class="eco-h3 eco-h3--lg">02. Site study: Nalsarovar Bird Sanctuary (Ramsar-designated wetland)</h3>
+        <div class="eco-site">
+          <img class="eco-site__map" src="nalsarovar/site-map.webp" alt="Satellite site map of the Nalsarovar visitor area, with the entry, interpretation centre, boating dock, temples, parking lot, pier and view point, and the admin and range forest officer office marked." width="1427" height="897" loading="lazy">
+          <div class="eco-site__photos">
+            <img src="nalsarovar/interpretation-birds.webp" alt="Interpretation centre display of life-size bird models, among them flamingos, spoonbills, cranes and a spoonbill in flight, with a painted wetland backdrop." width="281" height="285" loading="lazy">
+            <img src="nalsarovar/interpretation-migration.webp" alt="Interpretation centre panel showing a world map of bird migration routes, with buttons for each bird species." width="355" height="288" loading="lazy">
+            <img src="nalsarovar/interpretation-panels.webp" alt="Interpretation centre hall lined with printed panels about the wetland, its birds and the request to keep it clean." width="457" height="287" loading="lazy">
+          </div>
+        </div>
         <div class="eco-findings">
           <article class="eco-find eco-find--bad"><p>Visitors get only minimal guidelines at the checkpoint. Most arrive without knowing about the Ramsar status, the migratory birds or how fragile the wetland is.</p><ul class="eco-pills"><li>Education</li></ul></article>
           <article class="eco-find eco-find--bad"><p>Interpretation centres are under-used or poorly maintained, signage can’t replace trained guides, and naturalists are often unavailable off-season.</p><ul class="eco-pills"><li>Education</li></ul></article>
